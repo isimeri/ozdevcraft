@@ -1,4 +1,4 @@
-const {pool} = require("./db/pool.js");
+const pool = require("./db/pool");
 const bcrypt = require("bcryptjs");
 const LocalStrategy = require('passport-local').Strategy;
 

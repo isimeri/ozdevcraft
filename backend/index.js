@@ -6,11 +6,17 @@ const path = require ("node:path");
 const session = require("express-session");
 const sessionStore = require("connect-pg-simple")(session);
 const passport = require("passport");
-const {pool} = require("./db/pool.js");
+const pool = require("./db/pool.js");
 const passportConfig = require("./passport-config.js");
+const cors = require("cors");
 
 const projectsRouter = require("./routes/projectsRoute.js");
 const app = express();
+
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true
+}));
 
 
 app.use(express.urlencoded({extended: true}));
@@ -18,7 +24,6 @@ app.use(express.json());
 // app.use(express.static(path.join(__dirname, "uploads")));
 app.use('/api/uploads', express.static('uploads'));
 
-passportConfig(passport);
 
 app.use(session({
   store: new sessionStore({
@@ -28,57 +33,62 @@ app.use(session({
   secret: process.env.SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 24 * 60 * 60 * 1000 } // 1 day
+  cookie: {
+    httpOnly: true,
+    sameSite: "lax",
+    maxAge: 24 * 60 * 60 * 1000
+  }
 }));
+
+passportConfig(passport);
 app.use(passport.session());
 
 
-
-
-app.use((req, res, next) => {
-  if(req.isAuthenticated()){
-    res.locals.user = req.user;
-  }
-  next();
-});
-
-const isAuth = (req, res, next) => {
-  if(req.isAuthenticated()){
-    next();
-  } else {
-    res.status(401).redirect("/")
-  }
-}
-
-const isNotAuth = (req, res, next) => {
-	if(req.isAuthenticated()){
-			return res.redirect('/');
-	}
-	next();
-}
-
-const isAdmin = (req, res, next) => {
-  if(req.user.admin){
-    next();
-  } else {
-    res.status(401).redirect("/")
-  }
-}
-
 app.use('/api/projects', projectsRouter);
 
-app.get("/login", isNotAuth, (req, res) => {res.render("login")});
-app.post("/login", passport.authenticate("local", {
-  successRedirect: "/",
-  failureRedirect: "/login",
-  failureFlash: true
-}));
-app.get("/logout", isAuth, (req, res, next) => {
-  req.logout((err) => {
-    if (err) {
-      return next(err);
+app.get("/me", (req, res) => {
+  if (!req.isAuthenticated()) {
+    return res.status(401).json({ user: null });
+  }
+
+  // console.log(req.user);
+
+  res.json({
+    user: {
+      id: req.user.id,
+      username: req.user.username
     }
-    res.redirect("/");
+  });
+});
+
+app.post("/admin/login", (req, res, next) => {
+  passport.authenticate("local", (err, user, info) => {
+    if (err) return next(err);
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid credentials"
+      });
+    }
+
+    req.login(user, (err) => {
+      if (err) return next(err);
+
+      return res.json({
+        success: true,
+        user: {
+          id: user.id,
+          email: user.username
+        }
+      });
+    });
+  })(req, res, next);
+});
+
+app.post("/admin/logout", (req, res) => {
+  req.logout(() => {
+    res.json({ success: true });
   });
 });
 

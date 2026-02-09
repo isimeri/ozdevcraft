@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-// import Nav from "./Nav";
+import Nav from "./partials/Nav";
 import styles from "./PortfolioPage.module.css";
+
+import Icon from '@mdi/react';
+import { mdiGithub } from '@mdi/js';
+import { mdiOpenInNew } from '@mdi/js';
 
 
 export default function PortfolioPage() {
@@ -10,7 +14,7 @@ export default function PortfolioPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const [tagFilter, setTagFilter] = searchParams.get('tag')
+  const tagFilter = searchParams.get('tag')
 
   useEffect(() => {
     const getProjects = async () => {
@@ -38,10 +42,15 @@ export default function PortfolioPage() {
     getProjects();
   },[tagFilter]);
 
+  useEffect(() => {
+
+  },[projects]);
+
+
 
   return (
-    <div className="main-container">
-      {/* <Nav /> */}
+    <div className={styles["main-container"]}>
+      <Nav />
       portfolio page
       <div className={styles["projects-grid"]}>
           {projects.map(p => {
@@ -56,11 +65,14 @@ export default function PortfolioPage() {
                   <h2 className={styles["project-card-title"]}>{p.title}</h2>
                 </Link>
                 <div className={styles["project-card-tags"]}>
-                  {p.tags.map(tag => <span key={tag.id} className='project-tag'>{tag.name}</span>)}
+                  {p.tags.split(", ").map((tag,index) => {
+                    const tagUrl = `/projects?tag=${tag.toLowerCase()}`
+                    return <Link to={tagUrl} key={index} className={styles['project-tag']}>{tag}</Link>
+                  })}
                 </div>
                 <div className={styles.hwrapper}>
-                  <a href={p.githubUrl} target="_blank" rel="noopener noreferrer">github</a>
-                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">live</a>
+                  <a href={p.githubUrl} target="_blank" rel="noopener noreferrer"><Icon path={mdiGithub} size={1} /></a>
+                  <a href={p.liveUrl} target="_blank" rel="noopener noreferrer"><Icon path={mdiOpenInNew} size={1} /></a>
                 </div>
               </div>
             </div>

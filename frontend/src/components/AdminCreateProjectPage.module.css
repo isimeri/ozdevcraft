@@ -1,0 +1,150 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.main-container{
+  background-image: radial-gradient(#444, #111);
+}
+
+.create-project-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.create-project-form{
+  background-color: #111;
+  border-radius: 0.5rem;
+  border: 3px solid #111;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.create-project-form.error{
+  border: 3px solid #ff3b3b;
+}
+
+.form-inner{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.vwrapper{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.hwrapper{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 0.2rem;
+}
+
+.create-project-form label{
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  gap: 0.2rem;
+}
+
+.create-project-form input, .create-project-form textarea{
+  background-color: #222;
+  padding: 0.5rem 1rem;
+  outline: none;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+.btn{
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+btn:hover {
+  border-color: #ffffff;
+}
+btn:focus,
+btn:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+.create-project-btn{
+  margin-top: auto;
+  align-self: flex-end;
+  line-height: 1.2;
+  background-color: hsl(50, 80%, 50%);
+  color: #111;
+  transition: background-color 0.2s linear;
+}
+.create-project-btn:hover{
+  background-color: hsl(50, 80%, 80%);
+  color: #111;
+}
+
+.reset-btn{
+  padding: 0.2rem 0.5rem;
+  background-color: #222;
+  color: #ff6d6d;
+  border: 1px solid #ff6d6d;
+}
+
+.reset-btn:hover{
+  cursor: pointer;
+  color: #ff3b3b;
+  border: 1px solid #ff3b3b;
+}
+
+.hidden{
+  display: none;
+}
+
+/* .status-message{
+  user-select: none;
+  animation-name: fade-out;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+} */
+
+.success{
+  color: #5dff3b;
+  border: 1px solid #5dff3b;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  line-height: 1.2;
+}
+.failure, .validation-error{
+  color: #ff3b3b;
+  border: 1px solid #ff3b3b;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  line-height: 1.2;
+}
+
+.validation-errors-container{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@keyframes fade-out{
+  0%{
+    opacity: 1;
+  }
+  50%{
+    opacity: 1;
+  }
+  100%{
+    opacity: 0;
+  }
+}

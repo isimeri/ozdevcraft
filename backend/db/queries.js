@@ -33,7 +33,7 @@ async function getProjectById(pid){
 }
 
 async function createProject({title, tags, description, imageUrl, githubUrl, liveUrl}) {
-  await db.query("INSERT INTO projects (title, tags, description, imageUrl, githubUrl, liveUrl) VALUES ($1, $2, $3, $4, $5, $6)", [title, tags, description, imageUrl, githubUrl, liveUrl]);
+  await db.query("INSERT INTO projects (title, tags, description, image_url, github_url, live_url) VALUES ($1, $2, $3, $4, $5, $6)", [title, tags, description, imageUrl, githubUrl, liveUrl]);
   // 'the lannisters send their regards', 1); delete from users where id = 2; --
 }
 
