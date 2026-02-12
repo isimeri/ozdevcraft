@@ -1,0 +1,35 @@
+.sidebar{
+  padding: 1rem;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: hsl(0, 0%, 2%, 0.3);
+}
+
+.filters-container{
+  display: flex;
+  flex-direction: column;
+  background-color: hsl(0, 0%, 2%, 0.5);
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+.filters-container > p{
+  font-size: 1.4rem;
+  font-weight: 500;
+  font-family: "Ari W9500 Bold";
+  color: var(--green5);
+}
+.filters-container > label{
+  color: var(--green4);
+  display: flex;
+  gap: 0.2rem;
+}
+
+.genre-filter{
+  font-size: 1rem;
+  padding: 0.4rem;
+  border: none;
+  outline: none;
+  border-radius: 0.5rem;
+}

@@ -9,6 +9,7 @@ import AdminHomePage from './components/AdminHomePage';
 import ErrorPage from './components/ErrorPage';
 import AdminProjectsPage from './components/AdminProjectsPage';
 import AdminCreateProjectPage from './components/AdminCreateProjectPage';
+import AdminProjectPage from './components/AdminProjectPage';
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Route path='/login' element={<AdminLoginPage />} ></Route>
         <Route path='/admin/home' element={<AdminHomePage />} ></Route>
         <Route path='/admin/projects' element={<AdminProjectsPage />} ></Route>
+        <Route path='/admin/projects/:id' element={<AdminProjectPage />} ></Route>
         <Route path='/admin/projects/create' element={<AdminCreateProjectPage />} ></Route>
         <Route path='/admin/projects/:id/edit' element={<AdminCreateProjectPage />} ></Route>
         <Route path='/*' element={<ErrorPage />} ></Route>

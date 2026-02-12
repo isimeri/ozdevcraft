@@ -5,7 +5,7 @@
 }
 
 .main-container{
-  background-image: radial-gradient(#444, #111);
+  min-height: 100vh;
 }
 
 .create-project-inner{

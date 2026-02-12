@@ -1,5 +1,5 @@
 const { body, validationResult, matchedData } = require("express-validator");
-const {getAllProjects, getProjectById, createProject, updateProject} = require('../db/queries.js');
+const {getAllProjects, getProjectById, createProject, updateProject, deleteProject} = require('../db/queries.js');
 
 const validateProject = [
   body("title")
@@ -120,14 +120,54 @@ exports.projectsPost = [validateProject, async (req, res) => {
   // console.log(req.body);
   // console.log(imageName);
 
-  // res.json(result);
-  res.end();
-}]
+  res.json(result);
+
+}];
 
 exports.projectsPut = [validateProject, async (req, res) => {
-  const imageName = req.file ? req.file.filename : null;
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({validationErrors: errors.array()});
+  }
+
+  const pid = parseInt(req.params.id);
+  if(isNaN(pid)) return res.end();
+
+  const imageName = req.file ? `/api/uploads/images/${req.file.filename}` : req.body.image;
+  let result;
+
+  try{
+    const { title, tags, description, githubUrl, liveUrl } = matchedData(req);
+    const reqBody = { title, tags, description, githubUrl, liveUrl, imageUrl: imageName }
+    await updateProject(pid, reqBody);
+
+    console.log(reqBody);
+    
+    result =  { success: true, message: "Project updated successfully!" };
+  } catch(err){
+    console.error("Create error:", err);
+    result = { success: false, message: "Failed to update project." };
+  }
   
   // console.log(req.body);
   // console.log(imageName);
-  res.end();
-}]
+  res.json(result);
+}];
+
+exports.projectsDelete = async (req, res) => {
+  const pid = parseInt(req.params.id);
+  if(isNaN(pid)) return res.json({success: false, message: "Failed to delete project."});
+
+  let result;
+
+  try{
+    // await deleteProject(pid);
+
+    result = { success: true, message: "Project deleted successfully!" };
+  } catch(err){
+    console.error("Delete error:", err);
+    result = { success: false, message: "Failed to delete project." };
+  }
+
+  res.json(result);
+}

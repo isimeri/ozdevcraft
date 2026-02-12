@@ -37,7 +37,7 @@ async function createProject({title, tags, description, imageUrl, githubUrl, liv
   // 'the lannisters send their regards', 1); delete from users where id = 2; --
 }
 
-async function updateProject(pid, reqBody, filename){
+async function updateProject(pid, reqBody){
   // console.log(reqBody); return;
 
   await db.query("update projects set title = coalesce($2, title), tags = coalesce($3, tags), description = coalesce($4, description), image_url = coalesce($5, image_url), github_url = coalesce($6, github_url), live_url = coalesce($7, live_url), updated_at = NOW() where id = $1", [pid, reqBody.title, reqBody.tags, reqBody.description, reqBody.imageUrl, reqBody.githubUrl, reqBody.liveUrl]);

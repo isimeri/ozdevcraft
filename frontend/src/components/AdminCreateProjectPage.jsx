@@ -3,7 +3,7 @@ import { useParams, useLocation, Link, useNavigate, Navigate } from "react-route
 import AdminNav from "./partials/AdminNav";
 import ImageUploader from "./partials/ImageUploader";
 import styles from "./AdminCreateProjectPage.module.css";
-// import "./utils.css";
+import "./utils.css";
 
 export default function AdminCreateProjectPage() {
   const [user, setUser] = useState(undefined);
@@ -165,7 +165,7 @@ export default function AdminCreateProjectPage() {
       <div className={styles["create-project-inner"]}>
         <div className={styles.hwrapper}>
           <h1>{isEditMode ? "Edit project" :"Create new project"}</h1>
-          <p id="status-message" className={`${styles['hidden']} ${styles['status-message']} ${successMessage.success ? `${styles.success}` : `${styles.failure}`}`}>{successMessage.message}</p>
+          <p id="status-message" className={`hidden ${styles['status-message']} ${successMessage.success ? `${styles.success}` : `${styles.failure}`}`}>{successMessage.message}</p>
         </div>
         { isLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> :
         <>

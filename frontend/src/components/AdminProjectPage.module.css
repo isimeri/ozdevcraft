@@ -1,0 +1,140 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.main-container{
+  min-height: 100vh;
+}
+
+.project-page-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 2rem;
+}
+
+.project-card{
+  background-color: #111;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-image{
+  background-size: cover;
+  background-position: center;
+  min-height: 300px;
+}
+
+.project-content{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.project-description{
+  background-color: #222;
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+}
+
+.price{
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.faded-text{
+  color: #999;
+}
+.bubble-container{
+  display: inline-flex;
+  /* display: flex; */
+  gap: 0.2rem;
+  flex-wrap: wrap;
+}
+.bubble a{
+  padding: 0.2rem 0.5rem;
+  background-color: #222;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s linear;
+}
+.bubble a:hover{
+  background-color: #333;
+  color: white;
+}
+
+.btn{
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+btn:hover {
+  border-color: #ffffff;
+}
+btn:focus,
+btn:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.hwrapper{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mt-auto{
+  margin-top: auto;
+}
+
+.add-to-cart-btn:hover{
+  cursor: not-allowed;
+}
+
+.buttons-container{
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.edit-btn{
+  line-height: 1.2;
+  background-color: hsl(50, 80%, 50%);
+  color: #111;
+  transition: background-color 0.2s linear;
+}
+.edit-btn:hover{
+  background-color: hsl(50, 80%, 70%);
+  color: #111;
+}
+.delete-btn{
+  line-height: 1.2;
+  background-color: #ff3b3b;
+  color: #111;
+  transition: background-color 0.2s linear;
+}
+.delete-btn:hover{
+  background-color: #ff6d6d;
+  color: #111;
+}
+
+.success{
+  color: #5dff3b;
+  border: 1px solid #5dff3b;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  line-height: 1.2;
+}
+.failure{
+  color: #ff3b3b;
+  border: 1px solid #ff3b3b;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  line-height: 1.2;
+}

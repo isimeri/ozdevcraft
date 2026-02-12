@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router';
-import styles from "./AdminNav.module.css";
+import styles from "./Nav.module.css";
 
 function Nav({setUser}) {
   const navigate = useNavigate();
@@ -16,11 +16,13 @@ function Nav({setUser}) {
 
   return (
     <nav>
-      <Link to="/admin/home" className={styles['nav-link']}>Admin Home</Link>
-      <Link to="/admin/projects" className={styles['nav-link']}>Manage Projects</Link>
-      <form method="post" onSubmit={e => {handleLogout(e)}}>
-        <input type="submit" value="Log out" className={styles['btn']}/>
-      </form>
+      <div className={styles['nav-inner']}>
+        <Link to="/admin/home" className={styles['nav-link']}>Home</Link>
+        <Link to="/admin/projects" className={styles['nav-link']}>Projects</Link>
+        <form method="post" onSubmit={e => {handleLogout(e)}}>
+          <input type="submit" value="Log out" className={styles['link']}/>
+        </form>
+      </div>
     </nav>
   )
 }
