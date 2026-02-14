@@ -1,9 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams, useLocation, Link, useNavigate, Navigate } from "react-router";
-import AdminNav from "./partials/AdminNav";
-import ImageUploader from "./partials/ImageUploader";
+import AdminNav from "../partials/AdminNav";
+import ImageUploader from "../partials/ImageUploader";
 import styles from "./AdminCreateProjectPage.module.css";
-import "./utils.css";
+import "../utils.css";
 
 export default function AdminCreateProjectPage() {
   const [user, setUser] = useState(undefined);
@@ -75,7 +75,7 @@ export default function AdminCreateProjectPage() {
         // if somehow the user ended up on the edit page without coming from a project page
         // gotta fetch the project again
         } else if(isEditMode){
-          const res = await fetch(`http://localhost:8080/api/projects/${id}`);
+          const res = await fetch(`/api/projects/${id}`);
 
           if(!res.ok){
             throw new Error(`Server error: ${res.status}`);
@@ -162,9 +162,9 @@ export default function AdminCreateProjectPage() {
   return (
     <div className={styles["main-container"]}>
       <AdminNav setUser={setUser}/>
-      <div className={styles["create-project-inner"]}>
+      <div className={styles["page-inner"]}>
         <div className={styles.hwrapper}>
-          <h1>{isEditMode ? "Edit project" :"Create new project"}</h1>
+          <h1 className={styles['page-title']}>{isEditMode ? "Edit project" :"Create new project"}</h1>
           <p id="status-message" className={`hidden ${styles['status-message']} ${successMessage.success ? `${styles.success}` : `${styles.failure}`}`}>{successMessage.message}</p>
         </div>
         { isLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> :

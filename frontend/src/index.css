@@ -18,6 +18,13 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: "VCR OSD Neue";
+  src: url("./assets/fonts/VCRosdNEUE.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -32,10 +39,16 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  /* fonts */
+  --font1: "Ari w9500 Bold";
+  --font2: "Ari w9500";
+  --font3: "VCR OSD Neue";
+
   /* green theme */
   --test: hsl(120, 25%, 5%);
+  --green0: hsl(120, 25%, 5%);
+  --green0alpha: hsl(120, 25%, 2%, 0.7);
   --green1: hsl(120, 25%, 5%);
-  --green1alpha: hsl(120, 25%, 2%, 0.7);
   --green2: hsl(143, 41%, 20%);
   --green3: hsl(142, 41%, 35%);
   --green4: hsl(142, 41%, 50%);
@@ -43,13 +56,25 @@
   --red: hsl(0, 21%, 70%);
 
   /* red theme */
-  --red1: hsl(0, 25%, 5%);
-  --red1alpha: hsl(0, 25%, 2%, 0.7);
+  --red0: hsl(0, 25%, 5%);
+  --red0alpha: hsl(0, 25%, 2%, 0.7);
+  --red1: hsl(0, 25%, 9%);
   --red2: hsl(0, 41%, 20%);
-  --red3: hsl(0, 41%, 30%);
-  --red4: hsl(0, 41%, 50%);
-  --red5: hsl(0, 51%, 70%);
-  --cyan: hsl(180, 22%, 70%);
+  --red3: hsl(0, 41%, 35%);
+  --red4: hsl(0, 41%, 52%);
+  --red5: hsl(0, 51%, 69%);
+  --cyan: hsl(180, 42%, 60%);
+
+  /* yellow theme */
+
+  --yellow0: hsl(60, 23%, 5%);
+  --yellow0alpha: hsl(0, 25%, 2%, 0.7);
+  --yellow1: hsl(60, 23%, 10%);
+  --yellow2: hsl(60, 41%, 20%);
+  --yellow3: hsl(60, 41%, 35%);
+  --yellow4: hsl(60, 41%, 52%);
+  --yellow5: hsl(60, 51%, 69%);
+  --blue: hsl(225, 22%, 70%);
 }
 
 *{
@@ -61,11 +86,13 @@
 body {
   min-width: 320px;
   min-height: 100vh;
-  background-color: var(--color1);
-  font-family: "VCR OSD Mono", monospace;
+  background-color: var(--color0);
+  font-family: var(--font3), monospace;
 }
 
 body.darkgreen{
+  --color0: var(--green0);
+  --color0alpha: var(--green0alpha);
   --color1: var(--green1);
   --color2: var(--green2);
   --color3: var(--green3);
@@ -75,12 +102,25 @@ body.darkgreen{
 }
 
 body.darkred{
+  --color0: var(--red0);
+  --color0alpha: var(--red0alpha);
   --color1: var(--red1);
   --color2: var(--red2);
   --color3: var(--red3);
   --color4: var(--red4);
   --color5: var(--red5);
   --secondary-color: var(--cyan);
+}
+
+body.darkyellow{
+  --color0: var(--yellow0);
+  --color0alpha: var(--yellow0alpha);
+  --color1: var(--yellow1);
+  --color2: var(--yellow2);
+  --color3: var(--yellow3);
+  --color4: var(--yellow4);
+  --color5: var(--yellow5);
+  --secondary-color: var(--blue);
 }
 
 #root{
@@ -91,16 +131,12 @@ body.darkred{
 }
 
 button {
-  border: 1px solid transparent;
+  border: none;
   padding: 0.2rem 0.5rem;
   font-size: 1rem;
-  background-color: var(--green2);
   cursor: pointer;
-  transition: border-color 0.25s;
 }
-button:hover {
-  border-color: #646cff;
-}
+
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;

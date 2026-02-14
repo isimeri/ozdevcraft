@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import Nav from "./partials/Nav";
-import Sidebar from "./partials/Sidebar";
-import styles from "./PortfolioPage.module.css";
+import Nav from "../partials/Nav";
+import Sidebar from "../partials/Sidebar";
+import styles from "./ProjectsPage.module.css";
 
 
 export default function PortfolioPage() {
@@ -60,7 +60,7 @@ export default function PortfolioPage() {
     <div className={styles["main-container"]}>
       <Nav />
       <Sidebar tagFilter={tagFilter} searchParams={searchParams} handleChange={handleChange} />
-      <div className="grid-wrapper">
+      <div className={styles["grid-wrapper"]}>
         <h1 className={styles['page-title']}>My projects</h1>
         <p className={styles['page-description']}>Some of the things I've worked on</p>
         <div className={styles["projects-grid"]}>

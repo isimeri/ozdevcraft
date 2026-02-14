@@ -1,5 +1,5 @@
 import {useNavigate, Navigate} from "react-router-dom";
-import Nav from "./partials/Nav";
+import Nav from "../partials/Nav";
 import styles from "./AdminLoginPage.module.css";
 import { useState, useEffect } from "react";
 

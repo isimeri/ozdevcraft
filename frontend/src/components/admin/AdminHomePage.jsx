@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import {Link} from "react-router-dom";
-import AdminNav from "./partials/AdminNav";
+import AdminNav from "../partials/AdminNav";
 // import styles from "./ContactPage.module.css";
 
 

@@ -1,14 +1,11 @@
 .image-uploader{
-  background-color: #222;
-  border-radius: 0.5rem;
+  background-color: var(--color1);
   padding: 1rem;
 }
 .input-label{
   margin-bottom: 1rem;
 }
-input[type="file"]{
-  background-color: #111;
-}
+
 .preview-wrapper{
   display: flex;
   flex-direction: column;
@@ -27,37 +24,14 @@ input[type="file"]{
   margin-bottom: 0.2rem;
 }
 
-.btn{
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-btn:hover {
-  border-color: #ffffff;
-}
-btn:focus,
-btn:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
 .clear-img-btn, .reset-btn{
+  font-family: inherit;
   background-color: #222;
   color: #ff6d6d;
   border: 1px solid #ff6d6d;
 }
 
 .clear-img-btn:hover, .reset-btn:hover{
-  cursor: pointer;
   color: #ff3b3b;
   border: 1px solid #ff3b3b;
-}
-
-.reset-btn{
-  padding: 0.2rem 0.5rem;
 }

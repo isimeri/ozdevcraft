@@ -1,12 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import {Link, useParams, Navigate, useNavigate} from "react-router-dom";
-import AdminNav from "./partials/AdminNav";
-import styles from "./AdminProjectPage.module.css";
-import './utils.css';
+import AdminNav from "../partials/AdminNav";
+import styles from "../public/ProjectPage.module.css";
+import '../utils.css';
 
 import Icon from '@mdi/react';
-import { mdiGithub } from '@mdi/js';
-import { mdiOpenInNew } from '@mdi/js';
 import { mdiTrashCan } from '@mdi/js';
 import { mdiSquareEditOutline } from '@mdi/js';
 
@@ -134,13 +132,17 @@ export default function ProjectPage() {
                   }
                 </div>
               </div>
-              <div><span className={styles['faded-text']}>Github link:</span> <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">{project.githubUrl}</a></div>
-              <div><span className={styles['faded-text']}>Live link:</span> <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.liveUrl}</a></div>
+              <div>
+                <span className={styles['faded-text']}>Github link:</span> <a href={project.githubUrl} target="_blank" className={styles['project-link']} rel="noopener noreferrer">{project.githubUrl}</a>
+              </div>
+              <div>
+                <span className={styles['faded-text']}>Live link:</span> <a href={project.liveUrl} target="_blank" className={styles['project-link']} rel="noopener noreferrer">{project.liveUrl}</a>  
+              </div>
 
 
-              <div className={`${styles.hwrapper} ${styles['mt-auto']}`}>
-                <button onClick={e => handleEdit(e)} className="btn" id="edit-btn" ><Icon path={mdiSquareEditOutline} size={1} /></button>
-                <button onClick={(e) => handleDelete(e, project.id)} className="btn" id="delete-btn"><Icon path={mdiTrashCan} size={1} /></button>
+              <div className={`${styles['admin-links']} ${styles['mt-auto']}`}>
+                <button onClick={e => handleEdit(e)} className={styles["btn"]} id="edit-btn" ><Icon path={mdiSquareEditOutline} size={1} /></button>
+                <button onClick={(e) => handleDelete(e, project.id)} className={styles["btn"]} id="delete-btn"><Icon path={mdiTrashCan} size={1} /></button>
               </div>
 
             </div>

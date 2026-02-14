@@ -1,6 +1,7 @@
 nav{
   background-color: hsl(0, 0%, 0%, 0.3);
   padding: 0 2rem 0 1rem;
+  color: var(--color3);
 }
 .nav-inner{
   display: flex;
@@ -12,7 +13,7 @@ nav{
 }
 .nav-link{
   display: inline-block;
-  color: var(--green4);
+  color: var(--color4);
   /* text-decoration: none; */
   padding: 0.5rem;
   transition: background-color 0.2s linear;
@@ -21,15 +22,21 @@ nav{
   background-color: hsl(0,0%,15%, 0.3);
   color: white;
 }
-.btn{
-  color: #111;
-}
 .link{
   background-color: transparent;
-  color: var(--green4);
+  color: var(--color4);
   padding: 0.5rem;
   font-size: 1rem;
   font-family: inherit;
   text-decoration: underline;
   cursor: pointer;
+  border: none;
+}
+.theme-input, .theme-input option{
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color4);
+  background-color: var(--color0);
+  border: 2px dashed var(--color2);
+  padding: 0.2rem;
 }

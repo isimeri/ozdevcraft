@@ -1,13 +1,7 @@
 import { useState, useEffect } from "react";
 import {Link, useParams} from "react-router-dom";
-import AdminNav from "./partials/AdminNav";
-import styles from "./AdminProjectPage.module.css";
-import './utils.css';
-
-import Icon from '@mdi/react';
-import { mdiGithub } from '@mdi/js';
-import { mdiOpenInNew } from '@mdi/js';
-
+import Nav from "../partials/Nav";
+import styles from "./ProjectPage.module.css";
 
 export default function ProjectPage() {
   const [project, setProject] = useState({});
@@ -42,11 +36,11 @@ export default function ProjectPage() {
 
   return (
     <div className={styles["main-container"]}>
-      <AdminNav />
+      <Nav />
       {isLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> :
         <div className={styles["project-page-inner"]}>
           <div className={styles.hwrapper}>
-            <h1>{project.title}</h1>
+            <h1 className={styles['page-title']}>{project.title}</h1>
           </div>
           <div className={styles['project-card']}>
             <div className={styles['project-image']} style={{backgroundImage: `url(${project.imageUrl})`}}></div>
@@ -67,10 +61,10 @@ export default function ProjectPage() {
                 </div>
               </div>
               <div>
-                <span className={styles['faded-text']}>Github link:</span> <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">{project.githubUrl}</a>
+                <span className={styles['faded-text']}>Github link:</span> <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={styles['project-link']}>{project.githubUrl}</a>
               </div>
               <div>
-                <span className={styles['faded-text']}>Live link:</span> <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.liveUrl}</a>
+                <span className={styles['faded-text']}>Live link:</span> <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={styles['project-link']}>{project.liveUrl}</a>
               </div>
             </div>
           </div>

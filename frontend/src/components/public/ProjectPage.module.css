@@ -13,10 +13,16 @@
   padding-top: 2rem;
 }
 
+.page-title{
+  font-family: var(--font1), monospace;
+  color: var(--color5)
+}
+
 .project-card{
-  background-color: #111;
+  background-color: var(--color0alpha);
+  color: var(--color5);
   padding: 2rem;
-  border-radius: 0.5rem;
+  border: 1px solid var(--color2);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
@@ -36,9 +42,9 @@
 }
 
 .project-description{
-  background-color: #222;
+  background-color: var(--color0);
   padding: 0.8rem;
-  border-radius: 0.5rem;
+  border: 1px solid var(--color2);
 }
 
 .price{
@@ -46,7 +52,8 @@
   font-weight: bold;
 }
 .faded-text{
-  color: #999;
+  font-family: var(--font2);
+  color: var(--color3);
 }
 .bubble-container{
   display: inline-flex;
@@ -54,30 +61,39 @@
   gap: 0.2rem;
   flex-wrap: wrap;
 }
-.bubble a{
-  padding: 0.2rem 0.5rem;
-  background-color: #222;
-  border-radius: 0.5rem;
+.project-tag{
+  padding: 0 0.4rem;
+  border-radius: 369px;
+  background-color: var(--color4);
+  color: var(--color0);
+  text-decoration: none;
   transition: background-color 0.2s linear;
 }
-.bubble a:hover{
-  background-color: #333;
-  color: white;
+.project-tag:hover{
+  background-color: var(--color5);
+}
+.project-link{
+  color: var(--color5);
+}
+
+.admin-links{
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
 .btn{
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+  display: flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  background-color: transparent;
+  border: 1px dotted var(--secondary-color);
+  color: var(--secondary-color);
+  text-decoration: none;
 }
-btn:hover {
-  border-color: #ffffff;
+.btn:hover{
+  border-style: solid;
+  border-color: var(--secondary-color);
 }
 btn:focus,
 btn:focus-visible {
@@ -93,48 +109,23 @@ btn:focus-visible {
   margin-top: auto;
 }
 
-.add-to-cart-btn:hover{
-  cursor: not-allowed;
-}
-
 .buttons-container{
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
 }
 
-.edit-btn{
-  line-height: 1.2;
-  background-color: hsl(50, 80%, 50%);
-  color: #111;
-  transition: background-color 0.2s linear;
-}
-.edit-btn:hover{
-  background-color: hsl(50, 80%, 70%);
-  color: #111;
-}
-.delete-btn{
-  line-height: 1.2;
-  background-color: #ff3b3b;
-  color: #111;
-  transition: background-color 0.2s linear;
-}
-.delete-btn:hover{
-  background-color: #ff6d6d;
-  color: #111;
-}
-
 .success{
-  color: #5dff3b;
-  border: 1px solid #5dff3b;
-  border-radius: 0.5rem;
+  color: var(--green5);
+  border: 1px solid var(--green5);
+  background-color: var(--green0alpha);
   padding: 0.5rem 1rem;
   line-height: 1.2;
 }
-.failure{
-  color: #ff3b3b;
-  border: 1px solid #ff3b3b;
-  border-radius: 0.5rem;
+.failure, .validation-error{
+  color: var(--red5);
+  border: 1px solid var(--red5);
+  background-color: var(--red0alpha);
   padding: 0.5rem 1rem;
   line-height: 1.2;
 }

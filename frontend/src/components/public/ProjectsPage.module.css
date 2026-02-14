@@ -6,16 +6,9 @@
   grid-template-columns: auto 1fr;
   grid-template-rows: auto 1fr;
   gap: 2rem;
-  height: 100vh;
-}
-/* .main-container{
   min-height: 100vh;
-} */
-
-.page-inner{
-  max-width: 1200px;
-  margin: 0 auto;
 }
+
 
 nav{
   grid-area: nav;
@@ -33,22 +26,22 @@ nav{
 .grid-wrapper{
   grid-area: main;
   overflow-y: auto;
-  padding: 2rem;
-  padding-top: 1rem;
+  padding-right: 1rem;
+  max-width: 1200px;
 }
 .page-title{
-  color: var(--green5);
-  font-family: "Ari W9500 Bold";
+  color: var(--color5);
+  font-family: var(--font1);
 }
 .page-description{
   margin-bottom: 0.5rem;
-  color: var(--green4);
+  color: var(--color4);
 }
 
 .projects-grid{
   max-width: 1200px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, min(100%, 375px)));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   grid-auto-rows: min(100%, 360px);
   gap: 1.5rem;
   width: 100%;
@@ -63,22 +56,23 @@ nav{
 
 .project-card{
   /* overflow: hidden; */
-  background-color: var(--green1alpha);
+  background-color: var(--color0alpha);
   height: 100%;
   display: flex;
   flex-direction: column;
   padding: 1rem;
-  border: 1px solid var(--green2);
+  border: 1px solid var(--color2);
+  max-width: 380px;
 }
 .project-card-image-wrapper{
   position: relative;
-  border: 1px solid var(--green2);
+  border: 1px solid var(--color2);
 }
 .project-card-image-wrapper::after{
   content: "";
   position: absolute;
   inset: 0;
-  background-color: var(--green2);
+  background-color: var(--color2);
   z-index: 2;
   mix-blend-mode: overlay;
 }
@@ -99,16 +93,16 @@ nav{
 }
   
 .project-card-content{
-  padding: 0.8rem;
+  padding: 0.8rem 0;
   color: #ddd;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
 }
 .hwrapper{
   display: flex;
   align-items: center;
+  gap: 1rem;
 }
 
 .project-card-content a{
@@ -122,41 +116,42 @@ nav{
 }
 
 .project-links a{
-  color: var(--green5);
+  color: var(--color5);
 }
 
 .project-links svg{
   width: 1.5rem;
   height: 1.5rem;
-  fill: var(--green5);
+  fill: var(--color5);
 }
 .project-links a:hover > svg{
-  fill: var(--red);
+  fill: var(--secondary-color);
 }
 
 .project-card-title{
   font-size: 1.4rem;
   /* font-weight: bold; */
-  font-family: "Ari W9500 Bold";
+  font-family: var(--font1);
   line-height: 1;
   margin-bottom: 0.5rem;
-  color: var(--green5);
+  color: var(--color5);
 }
 
 .project-card-tags{
   display: flex;
   gap: 0.2rem;
+  margin-bottom: 0.5rem;
 }
 
 .project-tag{
   font-size: 0.9rem;
-  background-color: var(--green4);
-  color: #111;
+  background-color: var(--color4);
+  color: var(--color0);
   padding: 0 0.4rem;
   border-radius: 369px;
 }
 .project-tag:hover{
-  background-color: var(--green5);
+  background-color: var(--secondary-color);
 }
 
 .admin-links{
@@ -168,15 +163,15 @@ nav{
 .success{
   color: var(--green5);
   border: 1px solid var(--green5);
-  background-color: var(--green1alpha);
+  background-color: var(--green0alpha);
   /* border-radius: 0.5rem; */
   padding: 0.5rem 1rem;
   line-height: 1.2;
 }
 .failure{
-  color: var(--red);
-  border: 1px solid var(--red);
-  background-color: var(--green1alpha);
+  color: var(--red5);
+  border: 1px solid var(--red5);
+  background-color: var(--red0alpha);
   /* border-radius: 0.5rem; */
   padding: 0.5rem 1rem;
   line-height: 1.2;
@@ -185,11 +180,13 @@ nav{
 .btn{
   display: flex;
   align-items: center;
+  padding: 0.2rem 0.5rem;
   background-color: transparent;
-  border: 1px dotted var(--red);
-  color: var(--red);
+  border: 1px dotted var(--secondary-color);
+  color: var(--secondary-color);
+  text-decoration: none;
 }
 .btn:hover{
   border-style: solid;
-  border-color: var(--red);
+  border-color: var(--secondary-color);
 }
