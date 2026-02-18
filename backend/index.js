@@ -61,6 +61,11 @@ app.get("/me", (req, res) => {
   });
 });
 
+app.post("/email", (req, res) => {
+  console.log("uite aicea contactu", req.body);
+  res.end();
+});
+
 app.post("/admin/login", (req, res, next) => {
   passport.authenticate("local", (err, user, info) => {
     if (err) return next(err);

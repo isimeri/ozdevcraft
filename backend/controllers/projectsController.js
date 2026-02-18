@@ -1,5 +1,5 @@
 const { body, validationResult, matchedData } = require("express-validator");
-const {getAllProjects, getProjectById, createProject, updateProject, deleteProject} = require('../db/queries.js');
+const {getAllProjects, getRecentProjects, getProjectById, createProject, updateProject, deleteProject} = require('../db/queries.js');
 
 const validateProject = [
   body("title")
@@ -69,6 +69,28 @@ exports.projectsGet = async (req, res) => {
   });
 
   // console.log(response);
+  res.json(response);
+}
+
+exports.projectsGetRecent = async(req, res) => {
+
+  projects = await getRecentProjects();
+
+  const response = projects.map(p => {
+    const newP = {
+      id: p.id,
+      title: p.title,
+      tags: p.tags,
+      description: p.description,
+      imageUrl: p.image_url,
+      githubUrl: p.github_url,
+      liveUrl: p.live_url,
+      createdAt: p.created_at,
+      updatedAt: p.updated_at
+    }
+    return newP;
+  });
+
   res.json(response);
 }
 

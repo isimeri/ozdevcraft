@@ -1,0 +1,28 @@
+.footer{
+  margin-top: auto;
+  padding: 1rem;
+  background-color: var(--color0);
+  background-color: hsl(0, 0%, 0%, 0.4);
+}
+.footer-inner{
+  max-width: 1200px;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+}
+.copyright{
+  color: var(--color3);
+}
+.footer-links{
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  align-items: center;
+}
+
+.footer-link{
+  color: var(--color4);
+}
+.footer-link:hover{
+  color: white;
+}

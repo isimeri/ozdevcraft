@@ -1,0 +1,375 @@
+.main-container{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.page-inner{
+  color: var(--color4);
+}
+
+section:nth-child(even){
+  background-color: hsl(0,0%,0%,0.4);
+  /* background-color: var(--color0alpha); */
+}
+.hero-section, .about-section, .tech-section, .recent-projects-section, .contact-section{
+  position: relative;  
+}
+
+.section-background{
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.1;
+  mix-blend-mode: screen;
+  background-image: url('../../assets/hacker-text.jpg');
+  filter: hue-rotate(var(--hero-hue-rotate)) blur(2px) brightness(0.8);
+}
+
+.section-inner{
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-block: 3rem;
+  width: 100%;
+  /* border-bottom: 1px dashed var(--color2); */
+}
+
+.section-title{
+  font-family: var(--font1);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero-section{
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-section > .section-inner{
+  position: relative;
+  border-left: 2px dashed var(--color2);
+}
+
+.decor-container{
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.decor-container > span{
+  position: absolute;
+}
+.decor1{
+  right: 30%;
+  bottom: 20%;
+  width: 3rem;
+  height: 3rem;
+  border-left: 8px dashed var(--color2);
+}
+
+.decor2{
+  right: 0%;
+  top: 80%;
+  width: 25rem;
+  height: 3rem;
+  border-bottom: 1px solid var(--color2);
+}
+
+.decor3{
+  left: 0%;
+  top: 10%;
+  width: 10rem;
+  height: 1rem;
+  border-bottom: 3px dotted var(--color2);
+  border-bottom-style: dotted;
+}
+
+.decor4{
+  left: 40%;
+  top: 90%;
+  width: 1rem;
+  height: 10rem;
+  border-left: 2px dotted var(--color2);
+}
+
+.decor5{
+  right: 15%;
+  top: -10%;
+  width: 1rem;
+  height: 20rem;
+  border-left: 2px dashed var(--color2);
+}
+
+.decor6{
+  right: 55%;
+  top: 30%;
+  width: 3rem;
+  height: 1rem;
+  border-bottom: 10px dotted var(--color2);
+}
+
+.decor7{
+  left: 0;
+  top: 0;
+  width: 13rem;
+  height: 1rem;
+  border-top: 1px outset var(--color2);
+}
+
+.decor8{
+  right: 15%;
+  top: 20%;
+  width: 13rem;
+  height: 5rem;
+  border-top: 2px dashed var(--color2);
+}
+
+.decor9{
+  right: 8%;
+  bottom: 20%;
+  width: 1rem;
+  height: 5rem;
+  border-right: 8px dotted var(--color2);
+}
+.decor10{
+  left: 10%;
+  bottom: 25%;
+  width: 6rem;
+  height: 1rem;
+  border-bottom: 8px dashed var(--color2);
+}
+.decor11{
+  left: 5%;
+  bottom: -18%;
+  width: 1rem;
+  height: 12rem;
+  border-left: 1px dashed var(--color2);
+}
+.decor11{
+  left: 5%;
+  bottom: -18%;
+  width: 1rem;
+  height: 12rem;
+  border-left: 1px dashed var(--color2);
+}
+.decor12{
+  right: 45%;
+  bottom: -22%;
+  width: 1rem;
+  height: 15rem;
+  border-left: 2px dotted var(--color2);
+}
+.decor13{
+  left: 10%;
+  bottom: 16%;
+  width: 12rem;
+  height: 1rem;
+  border-bottom: 3px dotted var(--color2);
+}
+.decor14{
+  right: 15%;
+  top: 0;
+  width: 20rem;
+  height: 1rem;
+  border-top: 1px solid var(--color2);
+}
+.decor15{
+  right: 10%;
+  top: 40%;
+  width: 3rem;
+  height: 1rem;
+  border-top: 8px dashed var(--color2);
+}
+.decor16{
+  left: 45%;
+  top: 5%;
+  width: 1rem;
+  height: 3rem;
+  border-left: 6px dashed var(--color2);
+}
+.decor17{
+  left: 2%;
+  top: 60%;
+  width: 3rem;
+  height: 1rem;
+  border-bottom: 8px dotted var(--color2);
+}
+.decor18{
+  left: 2%;
+  top: 70%;
+  width: 1rem;
+  height: 25rem;
+  border-left: 1px dashed var(--color2);
+}
+.decor19{
+  left: 0%;
+  top: 20%;
+  width: 8rem;
+  height: 1rem;
+  border-top: 1px solid var(--color2);
+}
+.decor20{
+  left: 15%;
+  top: 60%;
+  width: 8rem;
+  height: 1rem;
+  border-top: 8px dashed var(--color2);
+}
+.decor21{
+  right: 0;
+  top: 0%;
+  width: 15rem;
+  height: 1rem;
+  border-top: 2px dashed var(--color2);
+}
+.decor22{
+  right: 5%;
+  top: 95%;
+  width: 1rem;
+  height: 4rem;
+  border-left: 5px dotted var(--color2);
+}
+.decor23{
+  right: 10%;
+  bottom: 20%;
+  width: 12rem;
+  height: 1rem;
+  border-bottom: 1px solid var(--color2);
+}
+.decor24{
+  right: 13%;
+  top: 20%;
+  width: 1rem;
+  height: 3rem;
+  border-right: 8px dashed var(--color2);
+}
+.decor25{
+  left: 12%;
+  top: 45%;
+  width: 8rem;
+  height: 1rem;
+  border-top: 1px solid var(--color2);
+}
+.decor26{
+  left: 40%;
+  top: 25%;
+  width: 3rem;
+  height: 1rem;
+  border-top: 10px dotted var(--color2);
+}
+.decor27{
+  left: 65%;
+  top: 0;
+  width: 10rem;
+  height: 1rem;
+  border-top: 1px solid var(--color2);
+}
+
+.page-title{
+  font-family: var(--font1);
+  font-size: 3rem;
+  color: var(--color5);
+}
+
+.page-description{
+  font-size: 1.4rem;
+}
+
+/* .about-content{
+  padding: 1rem;
+  background-color: var(--color0);
+  border: 1px solid var(--color2);
+} */
+.about-content > h3{
+  font-size: 1.6rem;
+  color: var(--color3);
+  margin-bottom: 0.5rem;
+}
+.about-content > p{
+  font-family: var(--font4);
+  /* background-color: var(--color0); */
+  padding-left: 1rem;
+  color: var(--color3);
+  margin-bottom: 0.8rem;
+  line-height: 1.6;
+  border-left: 1px solid var(--color2);
+}
+.highlight{
+  color: var(--secondary-color);
+}
+
+.projects-container{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.projects-container > div{
+  flex-grow: 1;
+}
+
+.tech-container{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem
+}
+.tech-card{
+  font-size: 2rem;
+  padding: 1rem;
+  border: 1px dashed var(--color2);
+  background-color: var(--color0alpha);
+}
+.tech-card > a{
+  color: var(--color4);
+}
+.tech-card > a:hover{
+  color: var(--secondary-color);
+}
+
+.contact-form{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.form-inner{
+  display: flex;
+  gap: 2rem;
+}
+.form-inner > *{
+  flex-grow: 1;
+}
+
+.vwrapper, .contact-form label{
+  display: flex;
+  flex-direction: column;
+}
+.vwrapper{
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.contact-form input, .contact-form textarea{
+  padding: 0.4rem 0.8rem;
+  font-size: 1rem;
+  font-family: monospace;
+  background-color: var(--color1);
+  color: var(--color5);
+  border: 1px solid var(--color3);
+}
+
+.btn{
+  align-self: flex-end;
+  padding: 0.5rem 1rem;
+  background-color: var(--secondary-color);
+  color: var(--color0);
+  font-family: var(--font3);
+  text-decoration: none;
+}
+.btn:hover{
+  background-color: var(--green4);
+}
+btn:focus,
+btn:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}

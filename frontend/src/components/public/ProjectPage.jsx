@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import {Link, useParams} from "react-router-dom";
 import Nav from "../partials/Nav";
+import Footer from "../partials/Footer";
 import styles from "./ProjectPage.module.css";
 
 export default function ProjectPage() {
@@ -38,7 +39,7 @@ export default function ProjectPage() {
     <div className={styles["main-container"]}>
       <Nav />
       {isLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> :
-        <div className={styles["project-page-inner"]}>
+        <div className={styles["page-inner"]}>
           <div className={styles.hwrapper}>
             <h1 className={styles['page-title']}>{project.title}</h1>
           </div>
@@ -70,6 +71,7 @@ export default function ProjectPage() {
           </div>
         </div>
       }
+      <Footer />
     </div>
   );
 }

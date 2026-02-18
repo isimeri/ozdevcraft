@@ -1,7 +1,9 @@
 nav{
-  background-color: hsl(0, 0%, 0%, 0.3);
+  background-color: hsl(0, 0%, 0%, 0.4);
+  /* background-color: var(--color0alpha); */
   padding: 0 2rem 0 1rem;
   color: var(--color3);
+  backdrop-filter: blur(4px);
 }
 .nav-inner{
   display: flex;

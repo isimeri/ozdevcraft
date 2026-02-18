@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router';
 import { ThemeSelect } from './ThemeSelect';
 import styles from "./Nav.module.css";
 
-function Nav({setUser}) {
+function AdminNav({setUser}) {
   const navigate = useNavigate();
 
   const handleLogout = async (e) => {
@@ -29,4 +29,4 @@ function Nav({setUser}) {
   )
 }
 
-export default Nav;
+export default AdminNav;

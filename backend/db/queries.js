@@ -26,6 +26,12 @@ async function getAllProjects(tag = null) {
   return rows;
 }
 
+async function getRecentProjects() {
+  let queryString = "select * from projects order by created_at desc limit 3";
+  const { rows } = await db.query(queryString);
+  return rows;
+}
+
 async function getProjectById(pid){
   const queryString = "select * from projects where id = $1"
   const result = await db.query(queryString, [pid]);
@@ -48,5 +54,5 @@ async function deleteProject(pid){
 }
 
 module.exports = {
-  createUser, getUserIdByUsername, getAllProjects, getProjectById, createProject, updateProject, deleteProject
+  createUser, getUserIdByUsername, getAllProjects, getRecentProjects, getProjectById, createProject, updateProject, deleteProject
 };

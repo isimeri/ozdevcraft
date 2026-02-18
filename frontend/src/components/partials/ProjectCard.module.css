@@ -1,0 +1,99 @@
+.project-card{
+  /* overflow: hidden; */
+  background-color: var(--color0alpha);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--color2);
+  max-width: 380px;
+}
+.project-card-image-wrapper{
+  position: relative;
+  border: 1px solid var(--color2);
+}
+.project-card-image-wrapper::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color2);
+  z-index: 2;
+  mix-blend-mode: overlay;
+}
+
+.project-card-image{
+  background-size: cover;
+  background-position: center;
+  min-height: 180px;
+  filter: grayscale();
+}
+
+.project-card:hover .project-card-image{
+  filter: none;
+}
+.project-card:hover .project-card-image-wrapper::after{
+  mix-blend-mode: normal;
+  opacity: 0;
+}
+  
+.project-card-content{
+  padding: 0.8rem 0;
+  color: #ddd;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.hwrapper{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-card-content a{
+  text-decoration: none;
+}
+
+.project-links{
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.2rem;
+}
+
+.project-links a{
+  color: var(--color5);
+}
+
+.project-links svg{
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: var(--color5);
+}
+.project-links a:hover > svg{
+  fill: var(--secondary-color);
+}
+
+.project-card-title{
+  font-size: 1.4rem;
+  /* font-weight: bold; */
+  font-family: var(--font1);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  color: var(--color5);
+}
+
+.project-card-tags{
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-tag{
+  font-size: 0.9rem;
+  background-color: var(--color4);
+  color: var(--color0);
+  padding: 0 0.4rem;
+  border-radius: 369px;
+}
+.project-tag:hover{
+  background-color: var(--secondary-color);
+}

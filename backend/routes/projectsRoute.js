@@ -4,7 +4,7 @@ const path = require('node:path')
 const multer = require('multer');
 const {isAuth, isGuest} = require("../middleware/auth.js");
 
-const {projectsGet, singleProjectGet, projectsPost, projectsPut, projectsDelete} = require('../controllers/projectsController.js');
+const {projectsGet, singleProjectGet, projectsPost, projectsPut, projectsDelete, projectsGetRecent} = require('../controllers/projectsController.js');
 
 // Configure multer storage
 const storage = multer.diskStorage({
@@ -19,6 +19,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 router.get('/', projectsGet);
+router.get('/recent', projectsGetRecent);
 router.get('/:id', singleProjectGet);
 router.post('/', isAuth, upload.single('image'), projectsPost);
 router.put('/:id/edit', isAuth, upload.single('image'), projectsPut);

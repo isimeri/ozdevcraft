@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import Nav from "../partials/Nav";
+import Footer from "../partials/Footer";
 import Sidebar from "../partials/Sidebar";
 import styles from "./ProjectsPage.module.css";
 
@@ -131,6 +132,7 @@ export default function PortfolioPage() {
           })}
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
