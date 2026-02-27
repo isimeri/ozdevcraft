@@ -7,37 +7,59 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  position: relative;
+}
+.section-background{
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.1;
+  mix-blend-mode: screen;
+  background-image: url('../../assets/hacker-text.jpg');
+  filter: hue-rotate(var(--hero-hue-rotate)) blur(2px) brightness(0.8);
 }
 
 .page-inner{
+  padding: 0.5rem;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding-top: 2rem;
+  /* padding-top: 2rem; */
 }
 
 .page-title{
+  display: none;
   font-family: var(--font1), monospace;
-  color: var(--color5)
+  color: var(--color5);
+
 }
 
 .project-card{
   background-color: var(--color0alpha);
   color: var(--color5);
-  padding: 2rem;
+  padding: 1rem;
   border: 1px solid var(--color2);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 1rem;
-  margin-bottom: 0.5rem;
 }
 
 .project-image{
-  background-size: cover;
+  flex: 3 1 0;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  /* background-size: cover;
   background-position: center;
-  min-height: 300px;
+  min-height: 300px; */
 }
 
 .project-content{
+  flex: 2 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -72,7 +94,7 @@
   transition: background-color 0.2s linear;
 }
 .project-tag:hover{
-  background-color: var(--color5);
+  background-color: var(--secondary-color);
 }
 .project-link{
   color: var(--color5);
@@ -83,6 +105,80 @@
   justify-content: flex-end;
   gap: 0.5rem;
 }
+
+.error, .success, .failure{
+  padding: 0.5rem 1rem;
+}
+.error, .failure{
+  color: var(--red5);
+  border: 1px solid var(--red5);
+  background-color: var(--red0alpha);
+}
+.success{
+  color: var(--green5);
+  border: 1px solid var(--green5);
+  background-color: var(--green0alpha);
+}
+
+/* =====================================================
+====================== README =======================
+===================================================== */
+
+.readme-container{
+  padding: 1rem;
+  border: 1px solid var(--color2);
+  margin-bottom: 2rem;
+  background-color: var(--color0alpha);
+  color: var(--color4);
+  font-family: monospace;
+  font-size: 1rem;
+}
+.readme-introduction-section, .readme-tech-stack-section, .readme-run-locally-section{
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.readme-container h3, .readme-title{
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--color5);
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--color2);
+}
+.readme-title{
+  font-size: 2rem;
+}
+/* .readme-description{
+  padding: 0.5rem 0;
+} */
+.readme-img{
+  max-width: 100%;
+  /* margin-bottom: 1rem; */
+}
+/* .readme-tech-stack-section{
+
+} */
+.readme-tech-list{
+  list-style-position: inside;
+}
+.readme-tech-item{
+  margin-bottom: 0.2rem;
+}
+/* .readme-run-locally-section{
+
+} */
+.readme-run-locally-steps{
+  list-style-position: inside;
+}
+.readme-run-locally-step{
+  margin-bottom: 0.5rem;
+}
+.readme-run-locally-step::marker{
+  font-weight: bold;
+  color: var(--color3);
+}
+
 
 footer{
   margin-top: auto;
@@ -101,8 +197,7 @@ footer{
   border-style: solid;
   border-color: var(--secondary-color);
 }
-btn:focus,
-btn:focus-visible {
+.btn:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
@@ -121,17 +216,30 @@ btn:focus-visible {
   gap: 0.5rem;
 }
 
-.success{
-  color: var(--green5);
-  border: 1px solid var(--green5);
-  background-color: var(--green0alpha);
-  padding: 0.5rem 1rem;
-  line-height: 1.2;
+/* =====================================================
+====================== MEDIA QUERIES ===================
+===================================================== */
+
+@media screen and (min-width: 500px){
+  .project-card{
+    padding: 2rem;
+  }
+  .readme-container{
+    padding: 2rem;
+    }
 }
-.failure, .validation-error{
-  color: var(--red5);
-  border: 1px solid var(--red5);
-  background-color: var(--red0alpha);
-  padding: 0.5rem 1rem;
-  line-height: 1.2;
+@media screen and (min-width: 900px){
+  .project-card{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .page-title{
+    display: block;
+    font-family: var(--font1), monospace;
+    color: var(--color5);
+  }
+  .page-inner{
+    padding-top: 2rem;
+  }
 }

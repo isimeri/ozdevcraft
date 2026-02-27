@@ -47,11 +47,10 @@ app.use(passport.session());
 app.use('/api/projects', projectsRouter);
 
 app.get("/me", (req, res) => {
+  // console.log("din /me",req.user);
   if (!req.isAuthenticated()) {
     return res.status(401).json({ user: null });
   }
-
-  // console.log(req.user);
 
   res.json({
     user: {
@@ -61,9 +60,49 @@ app.get("/me", (req, res) => {
   });
 });
 
-app.post("/email", (req, res) => {
-  console.log("uite aicea contactu", req.body);
-  res.end();
+const { body, validationResult, matchedData } = require("express-validator");
+const validateContact = [
+  body("name")
+    .trim()
+    .notEmpty()
+    .withMessage("Name is required.")
+    .custom(value => {
+      const nameRegex = /^[a-zăîâșțĂÎÂȘȚ][a-zîâșțĂÎÂȘȚ\s\-\']*[a-zîâșțĂÎÂȘȚ]$/i;
+      if(!nameRegex.test(value)){
+        throw new Error("Name can only contain letters, spaces, hyphens and apostrophes.");
+      }
+      return true;
+    }),
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required.")
+    .isEmail()
+    .withMessage("Email must follow this format: example@email.dom"),
+  body("message")
+    .trim()
+    .notEmpty()
+    .withMessage("Message is required."),
+];
+
+app.post("/email", validateContact, (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    console.log("uite aicea erori", errors.array());
+    return res.status(400).json({success: false, validationErrors: errors.array()});
+  }
+
+  try {
+    const { name, email, message } = matchedData(req);
+    const reqBody = { name, email, message }
+    
+    console.log("uite aicea contactu", reqBody);
+    res.json({success: true, message: "Sent successfully!" });
+    // throw new Error("Something went wrong. Please try again later.");
+  } catch (err) {
+    next(err);
+  }
+  // res.end();
 });
 
 app.post("/admin/login", (req, res, next) => {
@@ -97,6 +136,18 @@ app.post("/admin/logout", (req, res) => {
   });
 });
 
+app.use((err, req, res, next) => {
+  console.log(err);
+  // aici tre sa fac mai mult decat console.log
+  // tre sa salvez undeva err, ca sa pot sa ma uit la el mai indeaproape
+
+  const status = err.statusCode || 500;
+
+  res.status(status).json({
+    success: false,
+    message: err.message || "Something went wrong."
+  });
+});
 
 
 const PORT = 8080;

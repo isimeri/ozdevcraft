@@ -1,14 +1,14 @@
 nav{
   background-color: hsl(0, 0%, 0%, 0.4);
   /* background-color: var(--color0alpha); */
-  padding: 0 2rem 0 1rem;
   color: var(--color3);
   backdrop-filter: blur(4px);
 }
+
+
 .nav-inner{
   display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
+  justify-content: space-between;
   align-items: center;
   max-width: 1200px;
   margin: 0 auto;
@@ -41,4 +41,22 @@ nav{
   background-color: var(--color0);
   border: 2px dashed var(--color2);
   padding: 0.2rem;
+}
+
+
+@media screen and (min-width: 360px) {
+  .nav-inner{
+    justify-content: center;
+    gap: 0.5rem;
+  }
+}
+
+@media screen and (min-width: 600px) {
+  nav{
+    padding-right: 2rem;
+  }
+  .nav-inner{
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
 }

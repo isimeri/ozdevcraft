@@ -13,6 +13,7 @@
   top: 56px;
   display: flex;
   flex-direction: column;
+  gap: 0.2rem;
   background-color: hsl(0, 0%, 2%, 0.5);
   padding: 1rem;
   border-radius: 0.5rem;
@@ -23,16 +24,81 @@
   font-family: var(--font1);
   color: var(--color5);
 }
-.filters-container > label{
+
+/* ======================================================= */
+/* ============== custom radio buttons ============== */
+/* ======================================================= */
+
+ /* Customize the label (the container) */
+.filter-label {
   color: var(--color4);
   display: flex;
-  gap: 0.2rem;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  padding-left: 1.5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 
-.genre-filter{
-  font-size: 1rem;
-  padding: 0.4rem;
-  border: none;
-  outline: none;
-  border-radius: 0.5rem;
+/* Hide the browser's default checkbox */
+.filter-label input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
 }
+
+/* Create a custom checkbox */
+.custom-radio {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 1rem;
+  width: 1rem;
+  background-color: var(--color0);
+  border: 1px solid var(--color2);
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+
+}
+
+/* On mouse-over, add a grey background color */
+.filter-label:hover input ~ .custom-radio {
+  background-color: var(--color5);
+}
+
+/* When the checkbox is checked, add a blue background */
+.filter-label input:checked ~ .custom-radio {
+  background-color: var(--color2);
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.custom-radio:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.filter-label input:checked ~ .custom-radio:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.filter-label .custom-radio:after {
+  left: 50%;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  -webkit-transform: translate(-50%,-50%);
+  -ms-transform: translate(-50%,-50%);
+  transform: translate(-50%,-50%);
+  background-color: var(--color5);
+} 

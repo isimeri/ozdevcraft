@@ -7,7 +7,7 @@
   color: var(--color4);
 }
 
-section:nth-child(even){
+.homepage-section:nth-child(even){
   background-color: hsl(0,0%,0%,0.4);
   /* background-color: var(--color0alpha); */
 }
@@ -28,16 +28,24 @@ section:nth-child(even){
 .section-inner{
   max-width: 1200px;
   margin-inline: auto;
-  padding-block: 3rem;
   width: 100%;
+  padding: 2rem 1rem;
   /* border-bottom: 1px dashed var(--color2); */
 }
 
 .section-title{
   font-family: var(--font1);
   font-size: 2rem;
+}
+.section-inner > .section-title{
   margin-bottom: 1rem;
 }
+
+/* ========================================================
+======================== HERO SECTION =========================
+======================================================== */
+
+
 
 .hero-section{
   height: 80vh;
@@ -47,12 +55,180 @@ section:nth-child(even){
   text-align: center;
 }
 
-.hero-section > .section-inner{
-  position: relative;
-  border-left: 2px dashed var(--color2);
+.hero-title{
+  font-family: var(--font1);
+  font-size: 2.5rem;
+  color: var(--color5);
 }
 
+.hero-description{
+  font-size: 1.4rem;
+}
+
+.hero-section > .section-inner{
+  position: relative;
+}
+
+
+/* ========================================================
+======================== ABOUT SECTION =========================
+======================================================== */
+
+.about-content > h3{
+  font-size: 1.4rem;
+  color: var(--color3);
+  margin-bottom: 0.5rem;
+}
+.about-content > p{
+  font-family: var(--font3);
+  /* letter-spacing: 1px; */
+  color: var(--color3);
+  margin-bottom: 0.8rem;
+  line-height: 1.6;
+}
+.highlight{
+  color: var(--secondary-color);
+}
+
+/* ========================================================
+======================== PROJECTS SECTION =========================
+======================================================== */
+
+
+.projects-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.projects-container > div{
+  flex-grow: 1;
+}
+
+/* ========================================================
+======================== TECK SECTION =========================
+======================================================== */
+.tech-section > .section-inner{
+  padding: 2rem 0.5rem;
+}
+
+.tech-container{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem
+}
+
+.tech-card{
+  font-size: 1.6rem;
+  padding: 0.8rem;
+  border: 1px dashed var(--color2);
+  background-color: var(--color0alpha);
+}
+.tech-card > a{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color4);
+  fill: var(--color4);
+}
+.tech-card > a:hover{
+  color: var(--secondary-color);
+  fill: var(--secondary-color);
+}
+.tech-card span{
+  flex-grow: 1;
+}
+.tech-card svg{
+  max-width: 2.4rem;
+}
+
+
+/* ========================================================
+======================== CONTACT SECTION =========================
+======================================================== */
+
+
+.contact-section-header{
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.contact-form{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.form-inner{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.form-inner > *{
+  flex-grow: 1;
+}
+
+.vwrapper, .contact-form label{
+  display: flex;
+  flex-direction: column;
+}
+.vwrapper{
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.contact-form input, .contact-form textarea{
+  padding: 0.4rem 0.8rem;
+  font-size: 1rem;
+  font-family: monospace;
+  background-color: var(--color1);
+  color: var(--color5);
+  border: 1px solid var(--color3);
+}
+.status-message, .error{
+  padding: 0.5rem 1rem;
+}
+.success{
+  color: var(--green5);
+  border: 1px solid var(--green5);
+  background-color: var(--green0alpha);
+  
+}
+.failure, .error{
+  color: var(--red5);
+  border: 1px solid var(--red5);
+  background-color: var(--red0alpha);
+}
+
+.validation-errors-container{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.btn{
+  align-self: flex-end;
+  padding: 0.5rem 1rem;
+  background-color: var(--secondary-color);
+  color: var(--color0);
+  font-family: var(--font3);
+  text-decoration: none;
+}
+.btn:hover{
+  background-color: var(--green4);
+}
+
+.btn:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+/* ========================================================
+======================== decor =========================
+======================================================== */
+
 .decor-container{
+  display: none;
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -267,109 +443,67 @@ section:nth-child(even){
   border-top: 1px solid var(--color2);
 }
 
-.page-title{
-  font-family: var(--font1);
-  font-size: 3rem;
-  color: var(--color5);
+
+
+/* ========================================================
+======================== media queries =========================
+======================================================== */
+
+
+
+@media screen and (min-width: 420px) {
+  .tech-section > .section-inner{
+    padding: 3rem 1rem;
+  }
 }
 
-.page-description{
-  font-size: 1.4rem;
+@media screen and (min-width: 600px) {
+  .about-content > p{
+    padding-left: 1rem;
+    line-height: 1.6;
+    border-left: 1px solid var(--color2);
+  }
+
+  .tech-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem
+  }
 }
 
-/* .about-content{
-  padding: 1rem;
-  background-color: var(--color0);
-  border: 1px solid var(--color2);
-} */
-.about-content > h3{
-  font-size: 1.6rem;
-  color: var(--color3);
-  margin-bottom: 0.5rem;
-}
-.about-content > p{
-  font-family: var(--font4);
-  /* background-color: var(--color0); */
-  padding-left: 1rem;
-  color: var(--color3);
-  margin-bottom: 0.8rem;
-  line-height: 1.6;
-  border-left: 1px solid var(--color2);
-}
-.highlight{
-  color: var(--secondary-color);
-}
+@media screen and (min-width: 680px){
+  .hero-section > .section-inner{
+    border-left: 2px dashed var(--color2);
+  }
+  .decor-container{
+    display: block;
+  }
+  .hero-title{
+    font-family: var(--font1);
+    font-size: 3rem;
+    color: var(--color5);
+  }
 
-.projects-container{
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  .hero-description{
+    font-size: 1.4rem;
+  }
+  .contact-section-header{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .form-inner{
+    flex-direction: row;
+    gap: 2rem;
+  }
 }
-.projects-container > div{
-  flex-grow: 1;
-}
-
-.tech-container{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem
-}
-.tech-card{
-  font-size: 2rem;
-  padding: 1rem;
-  border: 1px dashed var(--color2);
-  background-color: var(--color0alpha);
-}
-.tech-card > a{
-  color: var(--color4);
-}
-.tech-card > a:hover{
-  color: var(--secondary-color);
-}
-
-.contact-form{
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.form-inner{
-  display: flex;
-  gap: 2rem;
-}
-.form-inner > *{
-  flex-grow: 1;
-}
-
-.vwrapper, .contact-form label{
-  display: flex;
-  flex-direction: column;
-}
-.vwrapper{
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.contact-form input, .contact-form textarea{
-  padding: 0.4rem 0.8rem;
-  font-size: 1rem;
-  font-family: monospace;
-  background-color: var(--color1);
-  color: var(--color5);
-  border: 1px solid var(--color3);
-}
-
-.btn{
-  align-self: flex-end;
-  padding: 0.5rem 1rem;
-  background-color: var(--secondary-color);
-  color: var(--color0);
-  font-family: var(--font3);
-  text-decoration: none;
-}
-.btn:hover{
-  background-color: var(--green4);
-}
-btn:focus,
-btn:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+@media screen and (min-width: 780px) {
+  .tech-card{
+    font-size: 2rem;
+    padding: 1rem;
+  }
+    .tech-card svg{
+    max-width: 3rem;
+  }
 }

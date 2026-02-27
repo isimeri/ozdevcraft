@@ -23,9 +23,9 @@ export default function ProjectPage() {
 
         const data = await res.json();
         setProject(data);
-        console.log("Fetched project:", data);
+        // console.log("Fetched project:", data);
       } catch (err) {
-        console.error("Fetch error:", err);
+        // console.error("Fetch error:", err);
         setError(err.message);
       } finally {
         setIsLoading(false);
@@ -37,14 +37,16 @@ export default function ProjectPage() {
 
   return (
     <div className={styles["main-container"]}>
+      <div className={styles['section-background']}></div>
       <Nav />
-      {isLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> :
-        <div className={styles["page-inner"]}>
+      <div className={styles["page-inner"]}>
+        {isLoading ? <p>Loading data...</p> : error ? <p className={styles.error}>Error: {error}</p> :
+        <>
           <div className={styles.hwrapper}>
             <h1 className={styles['page-title']}>{project.title}</h1>
           </div>
           <div className={styles['project-card']}>
-            <div className={styles['project-image']} style={{backgroundImage: `url(${project.imageUrl})`}}></div>
+            <img src={project.imageUrl} className={styles['project-image']} alt="" />
             <div className={styles['project-content']}>
               <div className={styles['project-description']}>{project.description}</div>
               <div>
@@ -69,9 +71,49 @@ export default function ProjectPage() {
               </div>
             </div>
           </div>
-        </div>
-      }
+          <div className={styles['readme-container']}>
+            <h2 className={styles['readme-title']}>{project.title} -- <a href={project.liveUrl} target="_blank">Live</a></h2>
+            <section className={styles['readme-introduction-section']}>
+              <p className={styles['readme-description']}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum, quibusdam repellat error voluptate reprehenderit dolor vel at in voluptatibus expedita praesentium harum, voluptatum eligendi est quo deleniti! Et fugiat cum, dolores quam soluta quas quo eligendi sed voluptate architecto magni harum eius vel illum deleniti amet vero in animi odit!</p>
+              <img src={project.imageUrl} className={styles['readme-img']} alt="" />
+            </section>
+            <section className={styles['readme-tech-stack-section']}>
+              <h3>Tech Stack</h3>
+              <ul className={styles['readme-tech-list']}>
+                <li className={styles['readme-tech-item']}>React</li>
+                <li className={styles['readme-tech-item']}>Node + Express</li>
+                <li className={styles['readme-tech-item']}>CSS Modules</li>
+                <li className={styles['readme-tech-item']}>PostgreSQL</li>
+              </ul>
+            </section>
+            <section className={styles['readme-run-locally-section']}>
+              <h3>How to run locally</h3>
+              <ol className={styles['readme-run-locally-steps']}>
+                <li className={styles['readme-run-locally-step']}>
+                  Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
+                </li>
+                <li className={styles['readme-run-locally-step']}>
+                  Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
+                </li>
+                <li className={styles['readme-run-locally-step']}>
+                  Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
+                </li>
+                <li className={styles['readme-run-locally-step']}>
+                  Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
+                </li>
+              </ol>
+            </section>
+          </div>
+        </>
+        }
+      </div>
       <Footer />
     </div>
   );
 }
+
+// ---- ce face proiectu
+// ---- tech stack
+// ---- instructiuni pt rulare locala
+// ---- screenshoate
+// ---- live demo link

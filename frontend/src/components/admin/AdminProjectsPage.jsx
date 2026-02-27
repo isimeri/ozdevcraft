@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useSearchParams, Link, useNavigate, Navigate } from "react-router-dom";
+import { useAuth } from "../../AuthContext";
 import AdminNav from "../partials/AdminNav";
 import Sidebar from "../partials/Sidebar";
 import styles from "../public/ProjectsPage.module.css";
@@ -12,10 +13,10 @@ import { mdiSquareEditOutline } from '@mdi/js';
 
 
 export default function AdminProjectsPage() {
+  const {user, setUser, userLoading} = useAuth();
   const [projects, setProjects] = useState([]);
-  const [user, setUser] = useState(undefined);
   const [error, setError] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [projectsLoading, setProjectsLoading] = useState(true);
 
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -23,44 +24,29 @@ export default function AdminProjectsPage() {
   const [successMessage, setSuccessMessage] = useState({});
   const timeoutRef = useRef(null);
 
-  useEffect(() => {
-    fetch("http://localhost:8080/me", {
-      credentials: "include"
-    })
-      .then(res => res.json())
-      .then(data => {
-        setUser(data.user); // null or user object
-        setIsLoading(false);
-      })
-      .catch(() => {
-      setUser(null);
-      setIsLoading(false);
-    });
-  }, []);
+  const getProjects = async () => {
+    try {
+      let url = "/api/projects?"
+      if(tagFilter) url += `&tag=${tagFilter}`;
 
-  useEffect(() => {
-    const getProjects = async () => {
-      try {
-        let url = "/api/projects?"
-        if(tagFilter) url += `&tag=${tagFilter}`;
+      const res = await fetch(url);
 
-        const res = await fetch(url);
-
-        if (!res.ok) {
-          throw new Error(`Server error: ${res.status}`);
-        }
-
-        const data = await res.json();
-        console.log("Fetched projects:", data);
-        setProjects(data);
-      } catch (err) {
-        // console.error("Fetch error:", err);
-        setError(err.message);
-      } finally {
-        setIsLoading(false);
+      if (!res.ok) {
+        throw new Error(`Server error: ${res.status}`);
       }
-    };
 
+      const data = await res.json();
+      // console.log("Fetched projects:", data);
+      setProjects(data);
+    } catch (err) {
+      // console.error("Fetch error:", err);
+      setError(err.message);
+    } finally {
+      setProjectsLoading(false);
+    }
+  };
+
+  useEffect(() => {
     getProjects();
   },[tagFilter]);
 
@@ -78,6 +64,8 @@ export default function AdminProjectsPage() {
       if (!res.ok) {
         throw new Error(`Server error: ${res.status}`);
       }
+
+      await getProjects();
 
       const data = await res.json();
       setSuccessMessage(data);
@@ -112,7 +100,9 @@ export default function AdminProjectsPage() {
     }
   }, [successMessage]);
 
+  if(userLoading) return <p>Loading data...</p>
   if(user === null) return <Navigate to='/' />;
+
   return (
     <div className={styles["main-container"]}>
       <AdminNav setUser={setUser}/>
@@ -126,13 +116,12 @@ export default function AdminProjectsPage() {
           <p id="status-message" className={`hidden ${successMessage.success ? `${styles.success}` : `${styles.failure}`}`}>{successMessage.message}</p>
         </div>
         <div className={styles["projects-grid"]}>
-          {isLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> : projects.map(p => {
+          {projectsLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> : projectsLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> : projects.map(p => {
             const projViewUrl = '/admin/projects/' + p.id;
             return <div className={styles['project-card']} key={p.id}>
               <Link to={projViewUrl} >
                 <div className={styles['project-card-image-wrapper']} >
-                <div className={styles['project-card-image']} style={{backgroundImage: `url(${p.imageUrl})`}}>
-                </div>
+                  <img src={p.imageUrl} className={styles['project-card-image']} alt="" />
                 </div>
               </Link>
               <div className={styles["project-card-content"]}>

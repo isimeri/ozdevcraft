@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import {Link, useParams, Navigate, useNavigate} from "react-router-dom";
+import { useAuth } from "../../AuthContext";
 import AdminNav from "../partials/AdminNav";
+import Footer from "../partials/Footer";
 import styles from "../public/ProjectPage.module.css";
 import '../utils.css';
 
@@ -10,7 +12,7 @@ import { mdiSquareEditOutline } from '@mdi/js';
 
 
 export default function ProjectPage() {
-  const [user, setUser] = useState(undefined);
+  const {user, setUser, userLoading} = useAuth();
   const [project, setProject] = useState({});
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -20,21 +22,6 @@ export default function ProjectPage() {
 
   const { id } = useParams();
 
-  // see if it is teh admin 
-  useEffect(() => {
-    fetch("http://localhost:8080/me", {
-      credentials: "include"
-    })
-      .then(res => res.json())
-      .then(data => {
-        setUser(data.user); // null or user object
-        setIsLoading(false);
-      })
-      .catch(() => {
-      setUser(null);
-      setIsLoading(false);
-    });
-  }, []);
       
   function showToast(){
     const statusMsg = document.querySelector("#status-message");
@@ -92,9 +79,9 @@ export default function ProjectPage() {
 
         const data = await res.json();
         setProject(data);
-        console.log("Fetched project:", data);
+        // console.log("Fetched project:", data);
       } catch (err) {
-        console.error("Fetch error:", err);
+        // console.error("Fetch error:", err);
         setError(err.message);
       } finally {
         setIsLoading(false);
@@ -104,20 +91,22 @@ export default function ProjectPage() {
     getProject();
   },[]);
 
+  if(userLoading) return <p>Loading data...</p>
   if(user === null) return <Navigate to='/' />;
+
   return (
     <div className={styles["main-container"]}>
       <AdminNav />
       {isLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> :
-        <div className={styles["project-page-inner"]}>
+        <div className={styles["page-inner"]}>
           <div className={styles.hwrapper}>
-            <h1>{project.title}</h1>
+            <h1 className={styles['page-title']}>{project.title}</h1>
             <p id="status-message" className={`hidden ${successMessage.success ? `${styles.success}` : `${styles.failure}`}`}>
               {successMessage.message}
             </p>
           </div>
           <div className={styles['project-card']}>
-            <div className={styles['project-image']} style={{backgroundImage: `url(${project.imageUrl})`}}></div>
+            <img src={project.imageUrl} className={styles['project-image']} alt="" />
             <div className={styles['project-content']}>
               <div className={styles['project-description']}>{project.description}</div>
               <div><span className={styles['faded-text']}>Title:</span> {project.title}</div>
@@ -147,8 +136,42 @@ export default function ProjectPage() {
 
             </div>
           </div>
+          <div className={styles['readme-container']}>
+            <h2 className={styles['readme-title']}>{project.title} -- <a href={project.liveUrl} target="_blank">Live</a></h2>
+            <section className={styles['readme-introduction-section']}>
+              <p className={styles['readme-description']}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum, quibusdam repellat error voluptate reprehenderit dolor vel at in voluptatibus expedita praesentium harum, voluptatum eligendi est quo deleniti! Et fugiat cum, dolores quam soluta quas quo eligendi sed voluptate architecto magni harum eius vel illum deleniti amet vero in animi odit!</p>
+              <img src={project.imageUrl} className={styles['readme-img']} alt="" />
+            </section>
+            <section className={styles['readme-tech-stack-section']}>
+              <h3>Tech Stack</h3>
+              <ul className={styles['readme-tech-list']}>
+                <li className={styles['readme-tech-item']}>React</li>
+                <li className={styles['readme-tech-item']}>Node + Express</li>
+                <li className={styles['readme-tech-item']}>CSS Modules</li>
+                <li className={styles['readme-tech-item']}>PostgreSQL</li>
+              </ul>
+            </section>
+            <section className={styles['readme-run-locally-section']}>
+              <h3>How to run locally</h3>
+              <ol className={styles['readme-run-locally-steps']}>
+                <li className={styles['readme-run-locally-step']}>
+                  Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
+                </li>
+                <li className={styles['readme-run-locally-step']}>
+                  Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
+                </li>
+                <li className={styles['readme-run-locally-step']}>
+                  Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
+                </li>
+                <li className={styles['readme-run-locally-step']}>
+                  Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
+                </li>
+              </ol>
+            </section>
+          </div>
         </div>
       }
+      <Footer />
     </div>
   );
 }

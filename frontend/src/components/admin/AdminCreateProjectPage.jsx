@@ -4,9 +4,10 @@ import AdminNav from "../partials/AdminNav";
 import ImageUploader from "../partials/ImageUploader";
 import styles from "./AdminCreateProjectPage.module.css";
 import "../utils.css";
+import { useAuth } from "../../AuthContext";
 
 export default function AdminCreateProjectPage() {
-  const [user, setUser] = useState(undefined);
+  const {user, setUser, userLoading} = useAuth();
 
   const [title, setTitle] = useState("");
   const [tags, setTags] = useState("");
@@ -34,21 +35,6 @@ export default function AdminCreateProjectPage() {
   const [validationErrors, setValidationErrors] = useState([]);
 
   const timeoutRef = useRef(null);
-
-  useEffect(() => {
-    fetch("http://localhost:8080/me", {
-      credentials: "include"
-    })
-      .then(res => res.json())
-      .then(data => {
-        setUser(data.user); // null or user object
-        setIsLoading(false);
-      })
-      .catch(() => {
-      setUser(null);
-      setIsLoading(false);
-    });
-  }, []);
     
   function showToast(){
     const statusMsg = document.querySelector("#status-message");
@@ -157,8 +143,9 @@ export default function AdminCreateProjectPage() {
   //   return arr.map(t => t.name).join(", ");
   // }
 
-  
+  if(userLoading) return <p>Loading data...</p>
   if(user === null) return <Navigate to='/' />;
+  
   return (
     <div className={styles["main-container"]}>
       <AdminNav setUser={setUser}/>

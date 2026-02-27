@@ -2,25 +2,13 @@ import {useNavigate, Navigate} from "react-router-dom";
 import Nav from "../partials/Nav";
 import styles from "./AdminLoginPage.module.css";
 import { useState, useEffect } from "react";
+import { useAuth } from "../../AuthContext";
 
 
 export default function AdminLoginPage() {
   const [error, setError] = useState();
-  const [user, setUser] = useState(undefined);
+  const {user, setUser, userLoading, refreshUser} = useAuth();
   const navigate = useNavigate();
-
-  useEffect(() => {
-      fetch("http://localhost:8080/me", {
-        credentials: "include"
-      })
-        .then(res => res.json())
-        .then(data => {
-          setUser(data.user); // null or user object
-        })
-        .catch(() => {
-        setUser(null);
-      });
-    }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,7 +16,7 @@ export default function AdminLoginPage() {
     const password = document.querySelector("#password-input").value;
     const res = await fetch("http://localhost:8080/admin/login", {
       method: "POST",
-      credentials: "include", // IMPORTANT
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password })
     });
@@ -36,13 +24,14 @@ export default function AdminLoginPage() {
     const data = await res.json();
 
     if (data.success) {
+      await refreshUser();
       navigate("/admin/home"); // React redirect
     } else {
       setError(data.message);
     }
   }
 
-
+  if(userLoading) return <p>Loading data...</p>
   if (user) return <Navigate to="/admin/home" />;
 
   return (
@@ -58,7 +47,7 @@ export default function AdminLoginPage() {
           <label htmlFor="password-input">Password
             <input type="password" name="password" id="password-input" required/>
           </label>
-          <input type="submit" value="Log in" className={styles['btn']} />
+          <button type="submit" className={styles['btn']} >Log in</button>
         </form>
       </div>
     </div>

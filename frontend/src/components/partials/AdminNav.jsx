@@ -1,17 +1,21 @@
 import { Link, useNavigate } from 'react-router';
 import { ThemeSelect } from './ThemeSelect';
+import { useAuth } from '../../AuthContext';
 import styles from "./Nav.module.css";
 
 function AdminNav({setUser}) {
   const navigate = useNavigate();
+  const {user,refreshUser} = useAuth();
 
   const handleLogout = async (e) => {
     e.preventDefault()
-    await fetch("/admin/logout", {
+    await fetch("http://localhost:8080/admin/logout", {
       method: "POST",
       credentials: "include"
     });
-    setUser(null);
+
+    console.log("logout happenin", user);
+    await refreshUser();
     navigate("/login");
   }
 
