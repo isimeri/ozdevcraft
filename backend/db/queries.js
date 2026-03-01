@@ -49,10 +49,14 @@ async function updateProject(pid, reqBody){
   await db.query("update projects set title = coalesce($2, title), tags = coalesce($3, tags), description = coalesce($4, description), image_url = coalesce($5, image_url), image_alt = coalesce($6, image_alt), github_url = coalesce($7, github_url), live_url = coalesce($8, live_url), updated_at = NOW() where id = $1", [pid, reqBody.title, reqBody.tags, reqBody.description, reqBody.imageUrl, reqBody.imageAlt, reqBody.githubUrl, reqBody.liveUrl]);
 }
 
+async function updateProjectReadme(pid, html, etag) {
+  await db.query("update projects set readme_html = coalesce($2, readme_html), readme_etag = coalesce($3, readme_etag) where id = $1", [pid, html, etag]);
+}
+
 async function deleteProject(pid){
   await db.query("delete from projects where id = $1", [pid]);
 }
 
 module.exports = {
-  createUser, getUserIdByUsername, getAllProjects, getRecentProjects, getProjectById, createProject, updateProject, deleteProject
+  createUser, getUserIdByUsername, getAllProjects, getRecentProjects, getProjectById, createProject, updateProject, updateProjectReadme, deleteProject
 };

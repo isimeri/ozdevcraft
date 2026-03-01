@@ -2,6 +2,8 @@ const {marked} = require("marked");
 const { JSDOM } = require('jsdom');
 const DOMPurify = require('dompurify');
 const hljs = require("highlight.js");
+const { body, validationResult, matchedData } = require("express-validator");
+const {getAllProjects, getRecentProjects, getProjectById, createProject, updateProject, updateProjectReadme, deleteProject} = require('../db/queries.js');
 
 
 marked.use({
@@ -20,8 +22,7 @@ marked.use({
 });
 
 
-const { body, validationResult, matchedData } = require("express-validator");
-const {getAllProjects, getRecentProjects, getProjectById, createProject, updateProject, deleteProject} = require('../db/queries.js');
+
 
 const validateProject = [
   body("title")
@@ -148,47 +149,52 @@ exports.singleProjectGet = async (req, res, next) => {
       throw new Error("Could not get project data. Please try again later.");
     }
 
+    // console.log(proj);
+
     const window = new JSDOM('').window;
     const purify = DOMPurify(window);
     const repoName = proj.github_url.split('/').pop();
     const ghReadmeUrl = `https://raw.githubusercontent.com/isimeri/${repoName}/main/README.md`
-    // marked - librarie de convertit markdown in html
-    // dompurify - librarie pt sanitizare html
-    let ghReadmeText,ghReadmeHtml;
-    const ghReadmeRes = await fetch(ghReadmeUrl);
-    console.log(ghReadmeRes);
 
-    if(!ghReadmeRes.ok){
-      ghReadmeHtml = null;
-    } else {
-      ghReadmeText = await ghReadmeRes.text();
-      const dirtyHtml = marked.parse(ghReadmeText);
-      ghReadmeHtml = purify.sanitize(dirtyHtml);
+    let ghReadmeText,ghReadmeHtml;
+    // const ghReadmeRes = await fetch(ghReadmeUrl);
+    // // console.log(ghReadmeRes);
+
+    // if(!ghReadmeRes.ok){
+    //   ghReadmeHtml = null;
+    // } else {
+    //   ghReadmeText = await ghReadmeRes.text();
+    //   const dirtyHtml = marked.parse(ghReadmeText);
+    //   ghReadmeHtml = purify.sanitize(dirtyHtml);
+    // }
+
+    const headers = {};
+
+    if (proj.readme_etag) {
+      headers["If-None-Match"] = proj.readme_etag;
     }
 
-    // const headers = {};
+    const ghReadmeRes = await fetch(ghReadmeUrl, { headers });
 
-    // if (proj.readme_etag) {
-    //   headers["If-None-Match"] = proj.readme_etag;
-    // }
+    if (ghReadmeRes.status === 304) {
+      // console.log("using cached");
+      // Not modified → use cached
+      ghReadmeHtml = proj.readme_html;
+    } else if (ghReadmeRes.ok) {
+      // console.log("fetching from github");
+      const newText = await ghReadmeRes.text();
+      const newHtml = marked.parse(newText);
+      const newEtag = ghReadmeRes.headers.get("etag");
+    
+      // Update DB
+      await updateProjectReadme(pid, newHtml, newEtag);
+    
+      ghReadmeHtml = purify.sanitize(newHtml);
+    } else {
+      ghReadmeHtml = proj.readme_html; // fallback
+    }
 
-    // const ghReadmeRes = await fetch(ghReadmeUrl, { headers });
 
-    // if (ghReadmeRes.status === 304) {
-    //   // Not modified → use cached
-    //   ghReadmeHtml = proj.readme_html;
-    // } else if (ghReadmeRes.ok) {
-    //   const newText = await ghReadmeRes.text();
-    //   const newHtml = marked.parse(newText);
-    //   const newEtag = ghReadmeRes.headers.get("etag");
-
-    //   // Update DB
-    //   await updateProjectReadme(pid, newHtml, newEtag);
-
-    //   ghReadmeHtml = newHtml;
-    // } else {
-    //   ghReadmeHtml = proj.readme_html; // fallback
-    // }
     // console.log("res", ghReadmeRes);
     // console.log(ghReadmeHtml);
 
@@ -232,7 +238,7 @@ exports.projectsPost = [validateProject, async (req, res) => {
     
     result =  { success: true, message: "Project created successfully!" };
   } catch(err){
-    console.error("Create error:", err);
+    // console.error("Create error:", err);
     result = { success: false, message: "Failed to create project." };
   }
 
@@ -264,7 +270,7 @@ exports.projectsPut = [validateProject, async (req, res) => {
     
     result =  { success: true, message: "Project updated successfully!" };
   } catch(err){
-    console.error("Create error:", err);
+    // console.error("Create error:", err);
     result = { success: false, message: "Failed to update project." };
   }
   
