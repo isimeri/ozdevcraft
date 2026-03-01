@@ -136,8 +136,9 @@ app.post("/admin/logout", (req, res) => {
   });
 });
 
+
 app.use((err, req, res, next) => {
-  console.log(err);
+  console.log("suntem in index.js error handler", err);
   // aici tre sa fac mai mult decat console.log
   // tre sa salvez undeva err, ca sa pot sa ma uit la el mai indeaproape
 

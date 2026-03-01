@@ -5,7 +5,7 @@ import Footer from "../partials/Footer";
 import ProjectCard from "../partials/ProjectCard";
 import styles from "./HomePage.module.css";
 import { useAuth } from "../../AuthContext";
-
+import {AppError} from "../../utils";
 
 export default function HomePage() {
   const [recents, setRecents] = useState([]);
@@ -20,13 +20,21 @@ export default function HomePage() {
       try {
       const url = '/api/projects/recent'
         const res = await fetch(url);
-        const data = await res.json();
 
-        if(!res.ok){
-          throw new Error(data.message);
+        try {
+          const data = await res.json();
+          if(!res.ok){
+            throw new AppError(data.message, "backend");
+          }
+          // console.log("fetched projects: ", data);
+          setRecents(data);
+        } catch (err) {
+          if(err.errorType === "backend"){
+            throw err;
+          }
+          throw new AppError("Something went wrong. Try again later");
         }
-        // console.log("fetched projects: ", data);
-        setRecents(data);
+
       } catch (err) {
         // console.error("Fetch error:", err);
         setProjectsError(err.message);

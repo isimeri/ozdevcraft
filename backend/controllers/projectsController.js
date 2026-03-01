@@ -1,3 +1,25 @@
+const {marked} = require("marked");
+const { JSDOM } = require('jsdom');
+const DOMPurify = require('dompurify');
+const hljs = require("highlight.js");
+
+
+marked.use({
+  renderer: {
+    code({ text, lang }) {
+      const language = lang && hljs.getLanguage(lang) ? lang : null;
+
+      const highlighted = language
+        ? hljs.highlight(text, { language }).value
+        : hljs.highlightAuto(text).value;
+
+      return `
+        <pre><code class="hljs ${language ? `language-${language}` : ''}">${highlighted}</code></pre>`;
+    }
+  }
+});
+
+
 const { body, validationResult, matchedData } = require("express-validator");
 const {getAllProjects, getRecentProjects, getProjectById, createProject, updateProject, deleteProject} = require('../db/queries.js');
 
@@ -19,15 +41,19 @@ const validateProject = [
   body("githubUrl")
     .trim()
     .notEmpty()
-    .withMessage("Github URL is required.")
-    .isURL()
-    .withMessage("Must be an URL."),
+    .withMessage("Github URL is required."),
+    // .isURL()
+    // .withMessage("Must be an URL."),
   body("liveUrl")
     .trim()
     .notEmpty()
-    .withMessage("Live URL is required.")
-    .isURL()
-    .withMessage("Must be an URL."),
+    .withMessage("Live URL is required."),
+    // .isURL()
+    // .withMessage("Must be an URL."),
+  body("imageAlt")
+    .trim()
+    .notEmpty()
+    .withMessage("Image alt text is required."),
   body("image").custom((value, { req }) => {
     if (!req.file && !req.body.image) {
       throw new Error("Image file is required.");
@@ -62,6 +88,7 @@ exports.projectsGet = async (req, res, next) => {
         tags: p.tags,
         description: p.description,
         imageUrl: p.image_url,
+        imageAlt: p.image_alt,
         githubUrl: p.github_url,
         liveUrl: p.live_url,
         createdAt: p.created_at,
@@ -82,6 +109,8 @@ exports.projectsGetRecent = async(req, res, next) => {
   try {
     projects = await getRecentProjects();
 
+    // projects = null;
+
     if(!projects){
       throw new Error("Could not get projects. Please try again later.");
     }
@@ -93,6 +122,7 @@ exports.projectsGetRecent = async(req, res, next) => {
         tags: p.tags,
         description: p.description,
         imageUrl: p.image_url,
+        imageAlt: p.image_alt,
         githubUrl: p.github_url,
         liveUrl: p.live_url,
         createdAt: p.created_at,
@@ -107,22 +137,60 @@ exports.projectsGetRecent = async(req, res, next) => {
   }
 }
 
-exports.singleProjectGet = async (req, res) => {
+exports.singleProjectGet = async (req, res, next) => {
   const pid = req.params.id;
   try {
-    const proj = await getProjectById(pid);
+    let proj = await getProjectById(pid);
+
+    // proj = null;
 
     if(!proj){
       throw new Error("Could not get project data. Please try again later.");
     }
 
+    const window = new JSDOM('').window;
+    const purify = DOMPurify(window);
     const repoName = proj.github_url.split('/').pop();
+    const ghReadmeUrl = `https://raw.githubusercontent.com/isimeri/${repoName}/main/README.md`
     // marked - librarie de convertit markdown in html
     // dompurify - librarie pt sanitizare html
-    const ghReadmeRes = await fetch(`https://raw.githubusercontent.com/isimeri/${repoName}/main/README.md`);
-    const ghReadmeText = await ghReadmeRes.text();
+    let ghReadmeText,ghReadmeHtml;
+    const ghReadmeRes = await fetch(ghReadmeUrl);
+    console.log(ghReadmeRes);
 
-    console.log(ghReadmeText);
+    if(!ghReadmeRes.ok){
+      ghReadmeHtml = null;
+    } else {
+      ghReadmeText = await ghReadmeRes.text();
+      const dirtyHtml = marked.parse(ghReadmeText);
+      ghReadmeHtml = purify.sanitize(dirtyHtml);
+    }
+
+    // const headers = {};
+
+    // if (proj.readme_etag) {
+    //   headers["If-None-Match"] = proj.readme_etag;
+    // }
+
+    // const ghReadmeRes = await fetch(ghReadmeUrl, { headers });
+
+    // if (ghReadmeRes.status === 304) {
+    //   // Not modified → use cached
+    //   ghReadmeHtml = proj.readme_html;
+    // } else if (ghReadmeRes.ok) {
+    //   const newText = await ghReadmeRes.text();
+    //   const newHtml = marked.parse(newText);
+    //   const newEtag = ghReadmeRes.headers.get("etag");
+
+    //   // Update DB
+    //   await updateProjectReadme(pid, newHtml, newEtag);
+
+    //   ghReadmeHtml = newHtml;
+    // } else {
+    //   ghReadmeHtml = proj.readme_html; // fallback
+    // }
+    // console.log("res", ghReadmeRes);
+    // console.log(ghReadmeHtml);
 
     const response = {
       id: proj.id,
@@ -130,10 +198,12 @@ exports.singleProjectGet = async (req, res) => {
       tags: proj.tags,
       description: proj.description,
       imageUrl: proj.image_url,
+      imageAlt: proj.image_alt,
       githubUrl: proj.github_url,
       liveUrl: proj.live_url,
       createdAt: proj.created_at,
-      updatedAt: proj.updated_at
+      updatedAt: proj.updated_at,
+      readme: ghReadmeHtml
     }
 
     res.json(response);
@@ -154,8 +224,8 @@ exports.projectsPost = [validateProject, async (req, res) => {
   let result;
 
   try{
-    const { title, tags, description, githubUrl, liveUrl } = matchedData(req);
-    const reqBody = { title, tags, description, githubUrl, liveUrl, imageUrl: imageName }
+    const { title, tags, description, githubUrl, liveUrl, imageAlt } = matchedData(req);
+    const reqBody = { title, tags, description, githubUrl, liveUrl, imageUrl: imageName, imageAlt }
     const pid = await createProject(reqBody);
 
     // console.log(reqBody);
@@ -186,8 +256,8 @@ exports.projectsPut = [validateProject, async (req, res) => {
   let result;
 
   try{
-    const { title, tags, description, githubUrl, liveUrl } = matchedData(req);
-    const reqBody = { title, tags, description, githubUrl, liveUrl, imageUrl: imageName }
+    const { title, tags, description, githubUrl, liveUrl, imageAlt } = matchedData(req);
+    const reqBody = { title, tags, description, githubUrl, liveUrl, imageUrl: imageName, imageAlt }
     await updateProject(pid, reqBody);
 
     // console.log(reqBody);
@@ -203,7 +273,7 @@ exports.projectsPut = [validateProject, async (req, res) => {
   res.json(result);
 }];
 
-exports.projectsDelete = async (req, res) => {
+exports.projectsDelete = async (req, res, next) => {
   const pid = parseInt(req.params.id);
   if(isNaN(pid)) return res.json({success: false, message: "Failed to delete project."});
 
@@ -213,10 +283,9 @@ exports.projectsDelete = async (req, res) => {
     await deleteProject(pid);
 
     result = { success: true, message: "Project deleted successfully!" };
+    res.json(result);
   } catch(err){
-    console.error("Delete error:", err);
-    result = { success: false, message: "Failed to delete project." };
+    // console.error("Delete error:", err);
+    next(err);
   }
-
-  res.json(result);
 }

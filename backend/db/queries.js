@@ -38,15 +38,15 @@ async function getProjectById(pid){
   return result.rows[0];
 }
 
-async function createProject({title, tags, description, imageUrl, githubUrl, liveUrl}) {
-  await db.query("INSERT INTO projects (title, tags, description, image_url, github_url, live_url) VALUES ($1, $2, $3, $4, $5, $6)", [title, tags, description, imageUrl, githubUrl, liveUrl]);
+async function createProject({title, tags, description, imageUrl, imageAlt, githubUrl, liveUrl}) {
+  await db.query("INSERT INTO projects (title, tags, description, image_url, image_alt, github_url, live_url) VALUES ($1, $2, $3, $4, $5, $6, $7)", [title, tags, description, imageUrl, imageAlt, githubUrl, liveUrl]);
   // 'the lannisters send their regards', 1); delete from users where id = 2; --
 }
 
 async function updateProject(pid, reqBody){
   // console.log(reqBody); return;
 
-  await db.query("update projects set title = coalesce($2, title), tags = coalesce($3, tags), description = coalesce($4, description), image_url = coalesce($5, image_url), github_url = coalesce($6, github_url), live_url = coalesce($7, live_url), updated_at = NOW() where id = $1", [pid, reqBody.title, reqBody.tags, reqBody.description, reqBody.imageUrl, reqBody.githubUrl, reqBody.liveUrl]);
+  await db.query("update projects set title = coalesce($2, title), tags = coalesce($3, tags), description = coalesce($4, description), image_url = coalesce($5, image_url), image_alt = coalesce($6, image_alt), github_url = coalesce($7, github_url), live_url = coalesce($8, live_url), updated_at = NOW() where id = $1", [pid, reqBody.title, reqBody.tags, reqBody.description, reqBody.imageUrl, reqBody.imageAlt, reqBody.githubUrl, reqBody.liveUrl]);
 }
 
 async function deleteProject(pid){

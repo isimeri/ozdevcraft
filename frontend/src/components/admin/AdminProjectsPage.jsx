@@ -5,6 +5,7 @@ import AdminNav from "../partials/AdminNav";
 import Sidebar from "../partials/Sidebar";
 import styles from "../public/ProjectsPage.module.css";
 import "../utils.css";
+import {AppError} from "../../utils";
 
 import Icon from '@mdi/react';
 import { mdiTrashCan } from '@mdi/js';
@@ -15,7 +16,8 @@ import { mdiSquareEditOutline } from '@mdi/js';
 export default function AdminProjectsPage() {
   const {user, setUser, userLoading} = useAuth();
   const [projects, setProjects] = useState([]);
-  const [error, setError] = useState(null);
+  const [fetchError, setFetchError] = useState(null);
+  const [deleteError, setDeleteError] = useState(null);
   const [projectsLoading, setProjectsLoading] = useState(true);
 
   const navigate = useNavigate();
@@ -31,16 +33,27 @@ export default function AdminProjectsPage() {
 
       const res = await fetch(url);
 
-      if (!res.ok) {
-        throw new Error(`Server error: ${res.status}`);
-      }
+      try {
+        const data = await res.json();
+        if (!res.ok) {
+          // eroare din backend (e.g. a crapat db)
+          throw new AppError(data.message, "backend");
+        }
+        setProjects(data);
+      } catch (err) {
+        if(err.errorType === "backend"){
+          // arunc eroarea la urmatorul catch
+          throw err;
+        }
 
-      const data = await res.json();
-      // console.log("Fetched projects:", data);
-      setProjects(data);
+        // eroare din frontend (e.g. nu poate accesa backend)
+        // TODO: de dat in spate eroarea pt afisare in dashboard
+        throw new AppError("Something went wrong. Please try again later.", "frontend");
+      }
+      
     } catch (err) {
-      // console.error("Fetch error:", err);
-      setError(err.message);
+      // console.log("Fetch error:", err);
+      setFetchError(err.message);
     } finally {
       setProjectsLoading(false);
     }
@@ -58,19 +71,19 @@ export default function AdminProjectsPage() {
 
   const handleDelete = async (pid) => {
     try{
-      let url = `/api/projects/${pid}/delete`;
+      const url = `/api/projects/${pid}/delete`;
       const res = await fetch(url, {method: "DELETE"});
+      const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(`Server error: ${res.status}`);
+        throw new AppError(data.message, "backend");
       }
 
       await getProjects();
 
-      const data = await res.json();
       setSuccessMessage(data);
     } catch (err){
-      setError(err);
+      setDeleteError(err.message);
     }
   }
 
@@ -83,22 +96,29 @@ export default function AdminProjectsPage() {
     setSearchParams(searchParams);
   };
 
-  function showToast(){
-    const statusMsg = document.querySelector("#status-message");
-    statusMsg.classList.remove("hidden");
+  function showToast(type){
+    let toast;
+    if(type === "success"){
+      toast = document.querySelector("#status-message");
+    } else if(type === "error"){
+      toast = document.querySelector("#delete-error-message");
+    }
+    toast.classList.remove("hidden");
 
     if(timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(()=>{
-      statusMsg.classList.add("hidden");
+      toast.classList.add("hidden");
       // navigate(`/admin/projects`, { replace: true });
     },2000);
   }
 
   useEffect(() => {
     if(successMessage.message){
-      showToast();
+      showToast("success");
+    } else if(deleteError){
+      showToast("error");
     }
-  }, [successMessage]);
+  }, [successMessage,deleteError]);
 
   if(userLoading) return <p>Loading data...</p>
   if(user === null) return <Navigate to='/' />;
@@ -113,15 +133,16 @@ export default function AdminProjectsPage() {
             <h1 className={styles['page-title']} >My projects</h1>
             <Link to="/admin/projects/create" className={styles.btn}>New project</Link>
           </div>
+          <p id="delete-error-message" className={`hidden ${styles.failure}`}>{deleteError}</p>
           <p id="status-message" className={`hidden ${successMessage.success ? `${styles.success}` : `${styles.failure}`}`}>{successMessage.message}</p>
         </div>
         <div className={styles["projects-grid"]}>
-          {projectsLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> : projectsLoading ? <p>Loading data...</p> : error ? <p>Error: {error}</p> : projects.map(p => {
+          {projectsLoading ? <p>Loading data...</p> : fetchError ? <p className={styles.error}>Error: {fetchError}</p> : projects.map(p => {
             const projViewUrl = '/admin/projects/' + p.id;
             return <div className={styles['project-card']} key={p.id}>
               <Link to={projViewUrl} >
                 <div className={styles['project-card-image-wrapper']} >
-                  <img src={p.imageUrl} className={styles['project-card-image']} alt="" />
+                  <img src={p.imageUrl} className={styles['project-card-image']} alt={p.imageAlt} />
                 </div>
               </Link>
               <div className={styles["project-card-content"]}>

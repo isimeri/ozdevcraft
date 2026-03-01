@@ -15,6 +15,7 @@ export default function AdminCreateProjectPage() {
   const [githubUrl, setGithubUrl] = useState("");
   const [liveUrl, setLiveUrl] = useState("");
   const [selectedImage, setSelectedImage] = useState("");
+  const [imageAlt, setImageAlt] = useState("");
 
   const location = useLocation();
   const [error, setError] = useState(null);
@@ -26,7 +27,8 @@ export default function AdminCreateProjectPage() {
     description: "",
     githubUrl: "",
     liveUrl: "",
-    imageUrl: ""
+    imageUrl: "",
+    imageAlt: ""
   });
   const [successMessage, setSuccessMessage] = useState({});
   const navigate = useNavigate();
@@ -91,6 +93,7 @@ export default function AdminCreateProjectPage() {
       setGithubUrl(project.githubUrl);
       setLiveUrl(project.liveUrl);
       setSelectedImage(project.imageUrl);
+      setImageAlt(project.imageAlt);
     }
     if(isEditMode){
       updateFields();
@@ -118,6 +121,7 @@ export default function AdminCreateProjectPage() {
     formData.append("githubUrl", githubUrl);
     formData.append("liveUrl", liveUrl);
     formData.append("image", selectedImage);
+    formData.append("imageAlt", imageAlt);
 
 
     console.log(formData);
@@ -179,6 +183,10 @@ export default function AdminCreateProjectPage() {
                 <label htmlFor="project-liveurl-input">
                   <p className={styles.hwrapper}>Live URL {isEditMode && <button type="button" className={`${styles['reset-btn']} ${styles.btn}`} onClick={() => setLiveUrl(project.liveUrl)}>Reset</button>}</p>
                   <input type="text" name="liveurl" id="project-liveurl-input" value={liveUrl} onChange={e => setLiveUrl(e.target.value)} />
+                </label>
+                <label htmlFor="project-imagealt-input">
+                  <p className={styles.hwrapper}>Image alt{isEditMode && <button type="button" className={`${styles['reset-btn']} ${styles.btn}`} onClick={() => setImageAlt(project.imageAlt)}>Reset</button>}</p>
+                  <input type="text" name="imagealt" id="project-imagealt-input" value={imageAlt} onChange={e => setImageAlt(e.target.value)} />
                 </label>
 
                 <button type="submit" className={`${styles.btn} ${styles['create-project-btn']}`}>{isEditMode ? "Update" :"Create"}</button>

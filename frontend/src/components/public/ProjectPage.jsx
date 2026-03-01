@@ -3,6 +3,8 @@ import {Link, useParams} from "react-router-dom";
 import Nav from "../partials/Nav";
 import Footer from "../partials/Footer";
 import styles from "./ProjectPage.module.css";
+import {AppError} from "../../utils";
+import './highlight.css';
 
 export default function ProjectPage() {
   const [project, setProject] = useState({});
@@ -17,13 +19,24 @@ export default function ProjectPage() {
       try {
         const res = await fetch(`/api/projects/${id}`);
 
-        if (!res.ok) {
-          throw new Error(`Server error: ${res.status}`);
-        }
+        try {
+          const data = await res.json();
+          if (!res.ok) {
+            // eroare din backend (e.g. a crapat db)
+            throw new AppError(data.message, "backend");
+          }
+          // console.log("Fetched project:", data);
+          setProject(data);
+        } catch (err) {
+          if(err.errorType === "backend"){
+            // arunc eroarea la urmatorul catch
+            throw err;
+          }
 
-        const data = await res.json();
-        setProject(data);
-        // console.log("Fetched project:", data);
+          // eroare din frontend (e.g. nu poate accesa backend)
+          // TODO: de dat in spate eroarea pt afisare in dashboard
+          throw new AppError("Something went wrong. Please try again later.", "frontend");
+        }
       } catch (err) {
         // console.error("Fetch error:", err);
         setError(err.message);
@@ -46,7 +59,7 @@ export default function ProjectPage() {
             <h1 className={styles['page-title']}>{project.title}</h1>
           </div>
           <div className={styles['project-card']}>
-            <img src={project.imageUrl} className={styles['project-image']} alt="" />
+            <img src={project.imageUrl} className={styles['project-image']} alt={project.imageAlt} />
             <div className={styles['project-content']}>
               <div className={styles['project-description']}>{project.description}</div>
               <div>
@@ -72,37 +85,37 @@ export default function ProjectPage() {
             </div>
           </div>
           <div className={styles['readme-container']}>
-            <h2 className={styles['readme-title']}>{project.title} -- <a href={project.liveUrl} target="_blank">Live</a></h2>
+            {project.readme ? <div dangerouslySetInnerHTML={{__html: project.readme}}></div> : <><h2>{project.title} -- <a href={project.liveUrl} target="_blank">Live</a></h2>
             <section className={styles['readme-introduction-section']}>
-              <p className={styles['readme-description']}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsum, quibusdam repellat error voluptate reprehenderit dolor vel at in voluptatibus expedita praesentium harum, voluptatum eligendi est quo deleniti! Et fugiat cum, dolores quam soluta quas quo eligendi sed voluptate architecto magni harum eius vel illum deleniti amet vero in animi odit!</p>
-              <img src={project.imageUrl} className={styles['readme-img']} alt="" />
+              <p>This readme section is just a temporary placeholder. This means that either something went wrong with fetching the README or this project currently does not have one.</p>
+              <img src={project.imageUrl} alt={project.imageAlt} />
             </section>
             <section className={styles['readme-tech-stack-section']}>
               <h3>Tech Stack</h3>
-              <ul className={styles['readme-tech-list']}>
-                <li className={styles['readme-tech-item']}>React</li>
-                <li className={styles['readme-tech-item']}>Node + Express</li>
-                <li className={styles['readme-tech-item']}>CSS Modules</li>
-                <li className={styles['readme-tech-item']}>PostgreSQL</li>
+              <ul>
+                <li>React</li>
+                <li>Node + Express</li>
+                <li>CSS Modules</li>
+                <li>PostgreSQL</li>
               </ul>
             </section>
             <section className={styles['readme-run-locally-section']}>
               <h3>How to run locally</h3>
-              <ol className={styles['readme-run-locally-steps']}>
-                <li className={styles['readme-run-locally-step']}>
+              <ol>
+                <li>
                   Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
                 </li>
-                <li className={styles['readme-run-locally-step']}>
+                <li>
                   Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
                 </li>
-                <li className={styles['readme-run-locally-step']}>
+                <li>
                   Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
                 </li>
-                <li className={styles['readme-run-locally-step']}>
+                <li>
                   Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum, doloribus? Reprehenderit, voluptates. Perspiciatis, voluptatibus. Totam, porro. Nemo eum ipsum iste.
                 </li>
               </ol>
-            </section>
+            </section></>}
           </div>
         </>
         }
@@ -111,9 +124,3 @@ export default function ProjectPage() {
     </div>
   );
 }
-
-// ---- ce face proiectu
-// ---- tech stack
-// ---- instructiuni pt rulare locala
-// ---- screenshoate
-// ---- live demo link

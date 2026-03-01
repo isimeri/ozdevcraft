@@ -4,6 +4,7 @@ import Nav from "../partials/Nav";
 import Footer from "../partials/Footer";
 import Sidebar from "../partials/Sidebar";
 import styles from "./ProjectsPage.module.css";
+import {AppError} from "../../utils";
 
 
 export default function PortfolioPage() {
@@ -23,16 +24,29 @@ export default function PortfolioPage() {
         if(tagFilter) url += `&tag=${tagFilter}`;
 
         const res = await fetch(url);
-        const data = await res.json();
+        try {
+          const data = await res.json();
+          if (!res.ok) {
+            // eroare din backend (e.g. a crapat db)
+            throw new AppError(data.message, "backend");
+          }
+          setProjects(data);
+        } catch (err) {
+          if(err.errorType === "backend"){
+            // arunc eroarea la urmatorul catch
+            throw err;
+          }
 
-        if (!res.ok) {
-          throw new Error(data.message);
+          // eroare din frontend (e.g. nu poate accesa backend)
+          // TODO: de dat in spate eroarea pt afisare in dashboard
+          throw new AppError("Something went wrong. Please try again later.", "frontend");
         }
+
         // console.log("Fetched projects:", data);
         // setFilterBy(tagFilter);
-        setProjects(data);
+        
       } catch (err) {
-        console.log("Fetch error:", err);
+        // console.log(err);
         setError(err.message);
       } finally {
         setProjectsLoading(false);
@@ -66,7 +80,7 @@ export default function PortfolioPage() {
             return <div className={styles['project-card']} key={p.id}>
               <Link to={url} >
                 <div className={styles['project-card-image-wrapper']}>
-                  <img src={p.imageUrl} className={styles['project-card-image']} loading="lazy" alt="" />
+                  <img src={p.imageUrl} className={styles['project-card-image']} loading="lazy" alt={p.imageAlt} />
                 </div>
               </Link>
               <div className={styles["project-card-content"]}>
