@@ -3,7 +3,7 @@ import {Link, useParams} from "react-router-dom";
 import Nav from "../partials/Nav";
 import Footer from "../partials/Footer";
 import styles from "./ProjectPage.module.css";
-import {AppError} from "../../utils";
+import {AppError, reportError} from "../../utils";
 import './highlight.css';
 
 export default function ProjectPage() {
@@ -17,29 +17,29 @@ export default function ProjectPage() {
   useEffect(() => {
     const getProject = async () => {
       try {
-        const res = await fetch(`/api/projects/${id}`);
+        const url = `/api/projects/${id}`;
+        const res = await fetch(url);
 
-        try {
-          const data = await res.json();
-          if (!res.ok) {
-            // eroare din backend (e.g. a crapat db)
-            throw new AppError(data.message, "backend");
-          }
-          // console.log("Fetched project:", data);
-          setProject(data);
-        } catch (err) {
-          if(err.errorType === "backend"){
-            // arunc eroarea la urmatorul catch
-            throw err;
-          }
-
-          // eroare din frontend (e.g. nu poate accesa backend)
-          // TODO: de dat in spate eroarea pt afisare in dashboard
-          throw new AppError("Something went wrong. Please try again later.", "frontend");
+        const data = await res.json();
+        if (!res.ok) {
+          // eroare din backend (e.g. a crapat db)
+          throw new AppError(data.message || "Server error", "backend");
         }
+        // console.log("Fetched project:", data);
+        setProject(data);
       } catch (err) {
-        // console.error("Fetch error:", err);
-        setError(err.message);
+        if(err instanceof AppError){
+          setError(err.message);
+        } else {
+          reportError({
+            type: "frontend_fetch_error",
+            message: err.message,
+            stack: err.stack,
+            url: window.location.href,
+            route: url
+          });
+          setError("Something went wrong. Try again later");
+        }
       } finally {
         setIsLoading(false);
       }

@@ -93,6 +93,15 @@ body {
   background-color: var(--color0);
   font-family: var(--font3), monospace;
   letter-spacing: 1px;
+  --color0: var(--green0);
+  --color0alpha: var(--green0alpha);
+  --color1: var(--green1);
+  --color2: var(--green2);
+  --color3: var(--green3);
+  --color4: var(--green4);
+  --color5: var(--green5);
+  --secondary-color: var(--red);
+  --hero-hue-rotate: 0;
 }
 
 body.darkgreen{

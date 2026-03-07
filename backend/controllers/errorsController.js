@@ -1,0 +1,145 @@
+const crypto = require('crypto');
+const {getAllErrors, getErrorByHash, getErrorById, createError, updateErrorCount} = require("../db/queries");
+
+function createErrorHash(message, stack) {
+  return crypto
+    .createHash("sha256")
+    .update(message + stack)
+    .digest("hex");
+}
+
+exports.errorsGet = async (req, res, next) => {
+  try {
+    const errors = await getAllErrors();
+
+    if(!errors){
+      throw new Error("Could not get errors. Please try again later.");
+    }
+
+    const response = errors.map(e => {
+
+      const newErr = {
+        id: e.id,
+        message: e.message,
+        stack: e.stack,
+        name: e.name,
+        hash: e.hash,
+        count: e.count,
+        statusCode: e.status_code,
+        route: e.route,
+        method: e.method,
+        userId: e.user_id,
+        ip: e.ip,
+        userAgent: e.user_agent,
+        source: e.source,
+        lineno: e.lineno,
+        colno: e.colno,
+        componentStack: e.component_stack,
+        url: e.url,
+        lastSeen: e.last_seen,
+        createdAt: e.created_at,
+        isResolved: e.is_resolved
+      }
+      return newErr;
+    });
+
+    res.json(response);
+
+  } catch (err) {
+    next(err);
+  }
+}
+exports.singleErrorGet = async (req, res, next) => {
+  
+}
+exports.frontendErrorPost = async (req, res, next) => {
+
+  // verifica daca gasesti hashul in db
+  const err = req.body;
+  let errorId;
+  const hash = createErrorHash(err.message, err.stack);
+  const errObj = await getErrorByHash(hash);
+
+  // daca exista
+  if(errObj){
+    // faci update la count
+    await updateErrorCount(errObj.id, errObj.count+1);
+    errorId = errObj.id
+
+  } else {
+    // daca nu, creezi eroare noua
+    const errorData = {
+      message: err.message,
+      type: err.type,
+      stack: err.stack,
+      name: err.name,
+      hash: hash,
+      route: req.originalUrl,
+      method: req.method,
+      userId: req.user?.id || null,
+      ip: req.ip,
+      userAgent: req.headers["user-agent"],
+      createdAt: new Date()
+    };
+
+    await createError(errorData);
+    const errObj = await getErrorByHash(hash);
+    errorId = errObj.id;
+
+    console.log("uite eroru", errorData);
+  }
+
+  res.status(200).json({
+    success: true,
+    errorId: errorId
+  });
+
+}
+exports.backendErrorPost = async (err, req, res, next) => {
+  // console.log("suntem in index.js error handler", err);
+  const hash = createErrorHash(err.message, err.stack);
+  const errObj = await getErrorByHash(hash);
+
+  const status = err.statusCode || 500;
+  // console.log(hash);
+  // console.log(errObj);
+  // console.log(errObj.count);
+
+  if(errObj){
+    // faki update la count
+    await updateErrorCount(errObj.id, errObj.count+1);
+
+  } else {
+    // eroare noua
+    const errorData = {
+      message: err.message,
+      stack: err.stack,
+      name: err.name,
+      hash: hash,
+      statusCode: status,
+      route: req.originalUrl,
+      method: req.method,
+      userId: req.user?.id || null,
+      ip: req.ip,
+      userAgent: req.headers["user-agent"],
+      createdAt: new Date()
+    };
+
+    await createError(errorData);
+
+    console.log("uite eroru", errorData);
+  }
+
+  
+
+  res.status(status).json({
+    success: false,
+    message: err.message || "Something went wrong."
+  });
+}
+exports.errorPut = async (req, res, next) => {
+  // va fi folosit doar pt update pe is_resolved, nu si count
+}
+exports.errorDelete = async (req, res, next) => {
+  
+}

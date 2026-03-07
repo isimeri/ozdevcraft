@@ -13,8 +13,6 @@ const AdminProjectsPage = React.lazy(() => import('./components/admin/AdminProje
 const AdminCreateProjectPage = React.lazy(() => import('./components/admin/AdminCreateProjectPage'));
 const AdminProjectPage = React.lazy(() => import('./components/admin/AdminProjectPage'));
 
-
-
 function App() {
   return (
     <>

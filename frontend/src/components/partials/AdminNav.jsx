@@ -3,7 +3,7 @@ import { ThemeSelect } from './ThemeSelect';
 import { useAuth } from '../../AuthContext';
 import styles from "./Nav.module.css";
 
-function AdminNav({setUser}) {
+function AdminNav() {
   const navigate = useNavigate();
   const {user,refreshUser} = useAuth();
 

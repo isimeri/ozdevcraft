@@ -4,7 +4,7 @@ import Nav from "../partials/Nav";
 import Footer from "../partials/Footer";
 import Sidebar from "../partials/Sidebar";
 import styles from "./ProjectsPage.module.css";
-import {AppError} from "../../utils";
+import {AppError, reportError} from "../../utils";
 
 
 export default function PortfolioPage() {
@@ -24,30 +24,27 @@ export default function PortfolioPage() {
         if(tagFilter) url += `&tag=${tagFilter}`;
 
         const res = await fetch(url);
-        try {
-          const data = await res.json();
-          if (!res.ok) {
-            // eroare din backend (e.g. a crapat db)
-            throw new AppError(data.message, "backend");
-          }
-          setProjects(data);
-        } catch (err) {
-          if(err.errorType === "backend"){
-            // arunc eroarea la urmatorul catch
-            throw err;
-          }
-
-          // eroare din frontend (e.g. nu poate accesa backend)
-          // TODO: de dat in spate eroarea pt afisare in dashboard
-          throw new AppError("Something went wrong. Please try again later.", "frontend");
+        const data = await res.json();
+        if (!res.ok) {
+          // eroare din backend (e.g. a crapat db)
+          throw new AppError(data.message, "backend");
         }
-
+        setProjects(data);
         // console.log("Fetched projects:", data);
-        // setFilterBy(tagFilter);
         
       } catch (err) {
-        // console.log(err);
-        setError(err.message);
+        if(err instanceof AppError){
+          setError(err.message);
+        } else {
+          reportError({
+            type: "frontend_fetch_error",
+            message: err.message,
+            stack: err.stack,
+            url: window.location.href,
+            route: url
+          });
+          setError("Something went wrong. Try again later");
+        }
       } finally {
         setProjectsLoading(false);
       }

@@ -5,7 +5,7 @@ import AdminNav from "../partials/AdminNav";
 import Footer from "../partials/Footer";
 import styles from "../public/ProjectPage.module.css";
 import '../utils.css';
-import {AppError} from "../../utils";
+import {AppError, reportError} from "../../utils";
 import '../public/highlight.css';
 
 import Icon from '@mdi/react';
@@ -14,7 +14,7 @@ import { mdiSquareEditOutline } from '@mdi/js';
 
 
 export default function ProjectPage() {
-  const {user, setUser, userLoading} = useAuth();
+  const {userLoading} = useAuth();
   const [project, setProject] = useState({});
   const [fetchError, setFetchError] = useState(null);
   const [deleteError, setDeleteError] = useState(null);
@@ -63,7 +63,18 @@ export default function ProjectPage() {
         navigate(`/admin/projects`);
       }, 1000);
     } catch (err){
-      setDeleteError(err.message);
+      if(err instanceof AppError){
+        setDeleteError(err.message);
+      } else {
+        reportError({
+          type: "frontend_fetch_error",
+          message: err.message,
+          stack: err.stack,
+          url: window.location.href,
+          route: url
+        });
+        setDeleteError("Something went wrong. Try again later.")
+      }
     }
   }
 
@@ -89,29 +100,29 @@ export default function ProjectPage() {
   useEffect(() => {
     const getProject = async () => {
       try {
-        const res = await fetch(`/api/projects/${id}`);
+        const url = `/api/projects/${id}`;
+        const res = await fetch(url);
 
-        try {
-          const data = await res.json();
-          if (!res.ok) {
-            // eroare din backend (e.g. a crapat db)
-            throw new AppError(data.message, "backend");
-          }
-          // console.log("Fetched project:", data);
-          setProject(data);
-        } catch (err) {
-          if(err.errorType === "backend"){
-            // arunc eroarea la urmatorul catch
-            throw err;
-          }
-
-          // eroare din frontend (e.g. nu poate accesa backend)
-          // TODO: de dat in spate eroarea pt afisare in dashboard
-          throw new AppError("Something went wrong. Please try again later.", "frontend");
+        const data = await res.json();
+        if (!res.ok) {
+          // eroare din backend (e.g. a crapat db)
+          throw new AppError(data.message, "backend");
         }
+        // console.log("Fetched project:", data);
+        setProject(data);
       } catch (err) {
-        // console.error("Fetch error:", err);
-        setFetchError(err.message);
+        if(err instanceof AppError){
+          setFetchError(err.message);
+        } else {
+          reportError({
+            type: "frontend_fetch_error",
+            message: err.message,
+            stack: err.stack,
+            url: window.location.href,
+            route: url
+          });
+          setFetchError("Something went wrong. Try again later.");
+        }
       } finally {
         setIsLoading(false);
       }
@@ -121,7 +132,6 @@ export default function ProjectPage() {
   },[]);
 
   if(userLoading) return <p>Loading data...</p>
-  if(user === null) return <Navigate to='/' />;
 
   return (
     <div className={styles["main-container"]}>

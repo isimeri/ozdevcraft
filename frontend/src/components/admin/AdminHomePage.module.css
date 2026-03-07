@@ -1,0 +1,52 @@
+.main-container{
+  min-height: 100vh;
+}
+.page-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 2rem;
+}
+
+.page-title{
+  color: var(--color4);
+}
+
+
+.errors-section, .contacts-section{
+  padding: 1rem;
+  background-color: var(--color0alpha);
+  border: 1px solid var(--color2);
+}
+
+.error-card, .contact-card{
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: var(--color0);
+  color: var(--color5);
+  border: 1px solid var(--color2);
+}
+
+.error-name, .contact-name{
+  font-size: 1.4rem;
+}
+
+.error-card > p, .contact-card > p{
+  margin-bottom: 0.5rem;
+}
+
+.faded-text{
+  color: var(--color3);
+}
+
+.hwrapper{
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.2rem;
+}
+
+.toggle-btn{
+  color: var(--color0);
+  background-color: var(--secondary-color);
+  font-family: inherit;
+
+}

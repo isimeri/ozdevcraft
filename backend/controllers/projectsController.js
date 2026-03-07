@@ -156,18 +156,7 @@ exports.singleProjectGet = async (req, res, next) => {
     const repoName = proj.github_url.split('/').pop();
     const ghReadmeUrl = `https://raw.githubusercontent.com/isimeri/${repoName}/main/README.md`
 
-    let ghReadmeText,ghReadmeHtml;
-    // const ghReadmeRes = await fetch(ghReadmeUrl);
-    // // console.log(ghReadmeRes);
-
-    // if(!ghReadmeRes.ok){
-    //   ghReadmeHtml = null;
-    // } else {
-    //   ghReadmeText = await ghReadmeRes.text();
-    //   const dirtyHtml = marked.parse(ghReadmeText);
-    //   ghReadmeHtml = purify.sanitize(dirtyHtml);
-    // }
-
+    let ghReadmeHtml;
     const headers = {};
 
     if (proj.readme_etag) {

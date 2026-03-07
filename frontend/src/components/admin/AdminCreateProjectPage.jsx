@@ -5,9 +5,10 @@ import ImageUploader from "../partials/ImageUploader";
 import styles from "./AdminCreateProjectPage.module.css";
 import "../utils.css";
 import { useAuth } from "../../AuthContext";
+import { AppError, reportError } from "../../utils";
 
 export default function AdminCreateProjectPage() {
-  const {user, setUser, userLoading} = useAuth();
+  const {userLoading} = useAuth();
 
   const [title, setTitle] = useState("");
   const [tags, setTags] = useState("");
@@ -52,35 +53,46 @@ export default function AdminCreateProjectPage() {
   // get project info, be it from the project page or from the db
   useEffect(() => {
     const getProject = async () => {
-      try{
-        // if coming from project page, get the project that's been already fetched there
-        if(projectFromState){
-          setProject(projectFromState);
-          // console.log("project from state");
-          // console.log(projectFromState);
+      // if coming from project page, get the project that's been already fetched there
+      if(projectFromState){
+        setProject(projectFromState);
+        // console.log("project from state");
+        // console.log(projectFromState);
 
 
-        // if somehow the user ended up on the edit page without coming from a project page
-        // gotta fetch the project again
-        } else if(isEditMode){
+      // if somehow the user ended up on the edit page without coming from a project page
+      // gotta fetch the project again
+      } else if(isEditMode){
+        try{
           const res = await fetch(`/api/projects/${id}`);
+          const data = await res.json();
 
           if(!res.ok){
-            throw new Error(`Server error: ${res.status}`);
+            throw new AppError(data.message || "Server error", "backend");
           }
 
-          const data = await res.json();
           // console.log('project from db');
           // console.log(data);
           setProject(data);
+        } catch (err) {
+          // console.error("Fetch error:", err);
+          if(err instanceof AppError){
+            setError(err.message);
+          } else {
+            reportError({
+              type: "frontend_fetch_error",
+              message: err.message,
+              stack: err.stack,
+              url: window.location.href,
+              route: url
+            });
+            setError("Something went wrong. Try again later");
+          }
+        } finally {
+          setIsLoading(false);
         }
-      } catch (err) {
-        console.error("Fetch error:", err);
-        setError(err.message);
-      } finally {
-        setIsLoading(false);
       }
-    }
+   }
 
     getProject();
   },[projectFromState, isEditMode]);
@@ -122,23 +134,43 @@ export default function AdminCreateProjectPage() {
     formData.append("liveUrl", liveUrl);
     formData.append("image", selectedImage);
     formData.append("imageAlt", imageAlt);
+    // console.log(formData);
 
 
-    console.log(formData);
-    const res = await fetch(url, {
-      method,
-      body: formData,
-    });
+    try {
+      const res = await fetch(url, {
+        method,
+        body: formData,
+      });
 
-    const data = await res.json();
-    if(data.validationErrors){
-      setValidationErrors(data.validationErrors);
-    } else {
-      if(data.success){
-        setProjectFromState(null); // useEffect will fire and fetch from db
+      const data = await res.json();
+
+      if(!res.ok){
+        throw new AppError(data.message || "Server error", "backend");
       }
-      setSuccessMessage(data);
-      setValidationErrors([]);
+
+      if(data.validationErrors){
+        setValidationErrors(data.validationErrors);
+      } else {
+        if(data.success){
+          setProjectFromState(null); // useEffect will fire and fetch from db
+        }
+        setSuccessMessage(data);
+        setValidationErrors([]);
+      }
+    } catch (err) {
+      if(err instanceof AppError){
+        setError(err.message);
+      } else {
+        reportError({
+          type: "frontend_fetch_error",
+          message: err.message,
+          stack: err.stack,
+          url: window.location.href,
+          route: url
+        });
+        setError("Something went wrong. Try again later");
+      }
     }
   }
 
@@ -148,11 +180,10 @@ export default function AdminCreateProjectPage() {
   // }
 
   if(userLoading) return <p>Loading data...</p>
-  if(user === null) return <Navigate to='/' />;
   
   return (
     <div className={styles["main-container"]}>
-      <AdminNav setUser={setUser}/>
+      <AdminNav />
       <div className={styles["page-inner"]}>
         <div className={styles.hwrapper}>
           <h1 className={styles['page-title']}>{isEditMode ? "Edit project" :"Create new project"}</h1>

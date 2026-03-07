@@ -5,7 +5,7 @@ import AdminNav from "../partials/AdminNav";
 import Sidebar from "../partials/Sidebar";
 import styles from "../public/ProjectsPage.module.css";
 import "../utils.css";
-import {AppError} from "../../utils";
+import {AppError, reportError} from "../../utils";
 
 import Icon from '@mdi/react';
 import { mdiTrashCan } from '@mdi/js';
@@ -14,7 +14,7 @@ import { mdiSquareEditOutline } from '@mdi/js';
 
 
 export default function AdminProjectsPage() {
-  const {user, setUser, userLoading} = useAuth();
+  const {userLoading} = useAuth();
   const [projects, setProjects] = useState([]);
   const [fetchError, setFetchError] = useState(null);
   const [deleteError, setDeleteError] = useState(null);
@@ -32,28 +32,27 @@ export default function AdminProjectsPage() {
       if(tagFilter) url += `&tag=${tagFilter}`;
 
       const res = await fetch(url);
+      const data = await res.json();
 
-      try {
-        const data = await res.json();
-        if (!res.ok) {
-          // eroare din backend (e.g. a crapat db)
-          throw new AppError(data.message, "backend");
-        }
-        setProjects(data);
-      } catch (err) {
-        if(err.errorType === "backend"){
-          // arunc eroarea la urmatorul catch
-          throw err;
-        }
-
-        // eroare din frontend (e.g. nu poate accesa backend)
-        // TODO: de dat in spate eroarea pt afisare in dashboard
-        throw new AppError("Something went wrong. Please try again later.", "frontend");
+      if (!res.ok) {
+        // eroare din backend (e.g. a crapat db)
+        throw new AppError(data.message, "backend");
       }
-      
+      setProjects(data);      
     } catch (err) {
       // console.log("Fetch error:", err);
-      setFetchError(err.message);
+      if(err instanceof AppError){
+        setFetchError(err.message);
+      } else {
+        reportError({
+          type: "frontend_fetch_error",
+          message: err.message,
+          stack: err.stack,
+          url: window.location.href,
+          route: url
+        });
+        setFetchError("Something went wrong. Try again later");
+      }
     } finally {
       setProjectsLoading(false);
     }
@@ -72,6 +71,7 @@ export default function AdminProjectsPage() {
   const handleDelete = async (pid) => {
     try{
       const url = `/api/projects/${pid}/delete`;
+      
       const res = await fetch(url, {method: "DELETE"});
       const data = await res.json();
 
@@ -83,7 +83,18 @@ export default function AdminProjectsPage() {
 
       setSuccessMessage(data);
     } catch (err){
-      setDeleteError(err.message);
+      if(err instanceof AppError){
+        setDeleteError(err.message);
+      } else {
+        reportError({
+          type: "frontend_fetch_error",
+          message: err.message,
+          stack: err.stack,
+          url: window.location.href,
+          route: url
+        });
+        setDeleteError("Something went wrong. Try again later");
+      }
     }
   }
 
@@ -121,11 +132,10 @@ export default function AdminProjectsPage() {
   }, [successMessage,deleteError]);
 
   if(userLoading) return <p>Loading data...</p>
-  if(user === null) return <Navigate to='/' />;
 
   return (
     <div className={styles["main-container"]}>
-      <AdminNav setUser={setUser}/>
+      <AdminNav />
       <Sidebar tagFilter={tagFilter} searchParams={searchParams} handleChange={handleSidebarChange} />
       <div className={styles['grid-wrapper']}>
         <div className={styles['grid-header']}>

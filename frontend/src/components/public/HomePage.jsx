@@ -5,7 +5,7 @@ import Footer from "../partials/Footer";
 import ProjectCard from "../partials/ProjectCard";
 import styles from "./HomePage.module.css";
 import { useAuth } from "../../AuthContext";
-import {AppError} from "../../utils";
+import {AppError, reportError} from "../../utils";
 
 export default function HomePage() {
   const [recents, setRecents] = useState([]);
@@ -16,39 +16,51 @@ export default function HomePage() {
   const [submitSuccessMessage, setSubmitSuccessMessage] = useState({});
 
   useEffect(() => {
+    // const controller = new AbortController();
+    // abortu ruleaza mereu, din motive
+
     async function fetchRecents(){
       try {
-      const url = '/api/projects/recent'
+        const url = '/api/projects/recent';
+        // const res = await fetch(url, {
+        //   signal: controller.signal
+        // });
         const res = await fetch(url);
 
-        try {
-          const data = await res.json();
-          if(!res.ok){
-            throw new AppError(data.message, "backend");
-          }
-          // console.log("fetched projects: ", data);
-          setRecents(data);
-        } catch (err) {
-          if(err.errorType === "backend"){
-            throw err;
-          }
-          throw new AppError("Something went wrong. Try again later");
+        const data = await res.json().catch(() => null);
+
+        if(!res.ok){
+          throw new AppError(data?.message || "Server error", "backend");
         }
+        console.log("fetched projects: ", data);
+        setRecents(data);
 
       } catch (err) {
-        // console.error("Fetch error:", err);
-        setProjectsError(err.message);
+        if(err instanceof AppError){
+          setProjectsError(err.message);
+        } else {
+          reportError({
+            type: "frontend_fetch_error",
+            message: err.message,
+            stack: err.stack,
+            url: window.location.href,
+            route: url
+          });
+          setProjectsError("Something went wrong. Try again later");
+        }
       } finally {
         setIsLoading(false);
       }
     }
 
-    fetchRecents()
+    fetchRecents();
+
+    // return () => controller.abort();
   }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const url = `http://localhost:8080/email`;
+    const url = `/api/contacts`;
     const clientName = document.querySelector("#name-input").value;
     const clientEmail = document.querySelector("#email-input").value;
     const clientMessage = document.querySelector("#message-input").value;
@@ -63,7 +75,7 @@ export default function HomePage() {
       const data = await res.json();
 
       if(res.status === 500){
-        throw new Error(data.message);
+        throw new AppError(data.message, "backend");
       }
 
       if(res.status === 400 && data.validationErrors){
@@ -74,10 +86,22 @@ export default function HomePage() {
       }
       
     } catch (err) {
-      setSubmitSuccessMessage({success: false, message: err.message});
-      // setSubmitError(`Oops! Something went wrong. Please try again later: ${err.message}`);
+      if(err instanceof AppError){
+        setSubmitSuccessMessage({success: false, message: err.message});
+      } else {
+        reportError({
+          type: "frontend_fetch_error",
+          message: err.message,
+          stack: err.stack,
+          url: window.location.href,
+          route: url
+        });
+        setSubmitSuccessMessage({success: false, message: "Something went wrong."});
+      }
     }
   }
+
+  // throw new Error("Manual crash triggered");
 
   return (
     <div className={styles["main-container"]}>

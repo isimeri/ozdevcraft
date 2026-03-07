@@ -57,6 +57,79 @@ async function deleteProject(pid){
   await db.query("delete from projects where id = $1", [pid]);
 }
 
+// =================================================================
+// ============================ ERRORS =============================
+// =================================================================
+async function getAllErrors(){
+  const { rows } = await db.query("select * from errors");
+  return rows;
+}
+
+async function getErrorByHash(hash){
+  const { rows } = await db.query("select * from errors where hash = $1", [hash]);
+  return rows[0];
+}
+async function getErrorById(id){
+  const { rows } = await db.query("select * from errors where id = $1", [id]);
+  return rows[0];
+}
+
+async function createError(err){
+  await db.query("insert into errors (message, type, stack, name, hash, status_code, route, method, user_id, ip, user_agent, source, lineno, colno, component_stack, url) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)", [err.message, err.type, err.stack, err.name, err.hash, err.statusCode, err.route, err.method, err.userId, err.ip, err.userAgent, err.source, err.lineno, err.colno, err.componentStack, err.url]);
+}
+
+async function updateErrorCount(id, count) {
+  await db.query("update errors set count = $2, last_seen = NOW() where id = $1", [id, count]);
+}
+
+async function getAllContacts(){
+  const { rows } = await db.query("select * from contacts");
+  return rows;
+}
+
+async function createContact(c){
+  await db.query("insert into contacts (name, email, contact_text) values ($1, $2, $3)", [c.name, c.email, c.contactText]);
+}
+
+// CREATE TABLE contacts (
+//   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+//   name VARCHAR(255) NOT NULL,
+//   email VARCHAR(255) NOT NULL,
+//   contact_text TEXT NOT NULL
+// );
+
+// CREATE TABLE errors (
+//   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+//   message TEXT NOT NULL,
+//   stack TEXT,
+//   name TEXT,
+//   hash TEXT NOT NULL UNIQUE,
+//   count INTEGER DEFAULT 1,
+//   status_code INTEGER,
+//   route TEXT,
+//   method VARCHAR(255),
+//   user_id INTEGER,
+//   ip VARCHAR(255),
+//   user_agent TEXT,
+//   source TEXT,
+//   lineno INTEGER,
+//   colno INTEGER,
+//   component_stack TEXT,
+//   url TEXT,
+//   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+//   last_seen TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+//   is_resolved BOOLEAN DEFAULT false
+// );
+
 module.exports = {
-  createUser, getUserIdByUsername, getAllProjects, getRecentProjects, getProjectById, createProject, updateProject, updateProjectReadme, deleteProject
+  createUser, getUserIdByUsername, 
+  getAllProjects, getRecentProjects, getProjectById, 
+  createProject, 
+  updateProject, updateProjectReadme, 
+  deleteProject,
+  getAllErrors, getErrorByHash, getErrorById,
+  createError,
+  updateErrorCount,
+  getAllContacts,
+  createContact
 };
