@@ -43,6 +43,11 @@ nav{
   padding: 0.2rem;
 }
 
+.logo{
+  max-width: 2rem;
+  fill: var(--color3);
+}
+
 
 @media screen and (min-width: 360px) {
   .nav-inner{

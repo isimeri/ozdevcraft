@@ -62,6 +62,10 @@ nav{
   margin-bottom: 0.5rem;
   color: var(--color4);
 }
+.coming-soon{
+  font-size: 1.5rem;
+  color: var(--color4);
+}
 
 .projects-grid{
   max-width: 1200px;

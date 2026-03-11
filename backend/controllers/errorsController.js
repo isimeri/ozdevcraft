@@ -1,5 +1,7 @@
 const crypto = require('crypto');
-const {getAllErrors, getErrorByHash, getErrorById, createError, updateErrorCount} = require("../db/queries");
+const {formatDateTime} = require("../utils");
+const {getAllErrors, getErrorByHash, getErrorById, createError, updateErrorCount, updateErrorIsResolved} = require("../db/queries");
+
 
 function createErrorHash(message, stack) {
   return crypto
@@ -13,7 +15,7 @@ exports.errorsGet = async (req, res, next) => {
     const errors = await getAllErrors();
 
     if(!errors){
-      throw new Error("Could not get errors. Please try again later.");
+      throw new Error("Could not get errors.");
     }
 
     const response = errors.map(e => {
@@ -36,8 +38,9 @@ exports.errorsGet = async (req, res, next) => {
         colno: e.colno,
         componentStack: e.component_stack,
         url: e.url,
-        lastSeen: e.last_seen,
-        createdAt: e.created_at,
+        // lastSeen: e.last_seen,
+        lastSeen: formatDateTime(e.last_seen),
+        createdAt: formatDateTime(e.created_at),
         isResolved: e.is_resolved
       }
       return newErr;
@@ -53,47 +56,50 @@ exports.singleErrorGet = async (req, res, next) => {
   
 }
 exports.frontendErrorPost = async (req, res, next) => {
-
   // verifica daca gasesti hashul in db
   const err = req.body;
   let errorId;
   const hash = createErrorHash(err.message, err.stack);
-  const errObj = await getErrorByHash(hash);
 
-  // daca exista
-  if(errObj){
-    // faci update la count
-    await updateErrorCount(errObj.id, errObj.count+1);
-    errorId = errObj.id
-
-  } else {
-    // daca nu, creezi eroare noua
-    const errorData = {
-      message: err.message,
-      type: err.type,
-      stack: err.stack,
-      name: err.name,
-      hash: hash,
-      route: req.originalUrl,
-      method: req.method,
-      userId: req.user?.id || null,
-      ip: req.ip,
-      userAgent: req.headers["user-agent"],
-      createdAt: new Date()
-    };
-
-    await createError(errorData);
+  try{
     const errObj = await getErrorByHash(hash);
-    errorId = errObj.id;
 
-    console.log("uite eroru", errorData);
+    // daca exista
+    if(errObj){
+      // faci update la count
+      await updateErrorCount(errObj.id, errObj.count+1);
+      errorId = errObj.id
+
+    } else {
+      // daca nu, creezi eroare noua
+      const errorData = {
+        message: err.message,
+        type: err.type,
+        stack: err.stack,
+        name: err.name,
+        hash: hash,
+        route: req.originalUrl,
+        method: req.method,
+        userId: req.user?.id || null,
+        ip: req.ip,
+        userAgent: req.headers["user-agent"],
+        createdAt: new Date()
+      };
+
+      await createError(errorData);
+      const errObj = await getErrorByHash(hash);
+      errorId = errObj.id;
+
+      // console.log("uite eroru", errorData);
+    }
+
+    res.status(200).json({
+      success: true,
+      errorId: errorId
+    });
+  } catch (err){
+    next(err);
   }
-
-  res.status(200).json({
-    success: true,
-    errorId: errorId
-  });
-
 }
 exports.backendErrorPost = async (err, req, res, next) => {
   // console.log("suntem in index.js error handler", err);
@@ -101,12 +107,9 @@ exports.backendErrorPost = async (err, req, res, next) => {
   const errObj = await getErrorByHash(hash);
 
   const status = err.statusCode || 500;
-  // console.log(hash);
-  // console.log(errObj);
-  // console.log(errObj.count);
 
   if(errObj){
-    // faki update la count
+    // faci update la count
     await updateErrorCount(errObj.id, errObj.count+1);
 
   } else {
@@ -127,10 +130,8 @@ exports.backendErrorPost = async (err, req, res, next) => {
 
     await createError(errorData);
 
-    console.log("uite eroru", errorData);
+    // console.log("uite eroru", errorData);
   }
-
-  
 
   res.status(status).json({
     success: false,
@@ -139,6 +140,16 @@ exports.backendErrorPost = async (err, req, res, next) => {
 }
 exports.errorPut = async (req, res, next) => {
   // va fi folosit doar pt update pe is_resolved, nu si count
+  const id = req.params.id;
+  const isResolved = req.body.isResolved;
+  try {
+    await updateErrorIsResolved(id, isResolved);
+    // console.log(id, isResolved);
+
+    res.json({success: true, message: "Error updated successfully."});
+  } catch (err) {
+    next(err);
+  }
 }
 exports.errorDelete = async (req, res, next) => {
   

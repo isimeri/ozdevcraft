@@ -9,12 +9,12 @@ function AdminNav() {
 
   const handleLogout = async (e) => {
     e.preventDefault()
-    await fetch("http://localhost:8080/admin/logout", {
+    await fetch("/api/v1/auth/logout", {
       method: "POST",
       credentials: "include"
     });
 
-    console.log("logout happenin", user);
+    // console.log("logout happenin", user);
     await refreshUser();
     navigate("/login");
   }

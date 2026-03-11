@@ -28,7 +28,7 @@ export default function AdminProjectsPage() {
 
   const getProjects = async () => {
     try {
-      let url = "/api/projects?"
+      let url = "/api/v1/projects?"
       if(tagFilter) url += `&tag=${tagFilter}`;
 
       const res = await fetch(url);
@@ -70,7 +70,7 @@ export default function AdminProjectsPage() {
 
   const handleDelete = async (pid) => {
     try{
-      const url = `/api/projects/${pid}/delete`;
+      const url = `/api/v1/projects/${pid}/delete`;
       
       const res = await fetch(url, {method: "DELETE"});
       const data = await res.json();
@@ -147,7 +147,7 @@ export default function AdminProjectsPage() {
           <p id="status-message" className={`hidden ${successMessage.success ? `${styles.success}` : `${styles.failure}`}`}>{successMessage.message}</p>
         </div>
         <div className={styles["projects-grid"]}>
-          {projectsLoading ? <p>Loading data...</p> : fetchError ? <p className={styles.error}>Error: {fetchError}</p> : projects.map(p => {
+          {projectsLoading ? <p>Loading data...</p> : fetchError ? <p className={styles.error}>Error: {fetchError}</p> : projects.length === 0 ? <p className={styles['coming-soon']}>Nothing here yet. Coming soon.</p> : projects.map(p => {
             const projViewUrl = '/admin/projects/' + p.id;
             return <div className={styles['project-card']} key={p.id}>
               <Link to={projViewUrl} >

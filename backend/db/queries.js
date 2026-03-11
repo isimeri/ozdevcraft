@@ -16,7 +16,7 @@ async function getAllProjects(tag = null) {
   let queryString = "select * from projects ";
 
   if(tag){
-    const taglike = `%${tag}%`;
+    const taglike = `%${tag}%`; //%; delete from projects where id = 16; --
     queryString +=  'where tags like $1';
     const { rows } = await db.query(queryString, [taglike]);
     return rows;
@@ -61,7 +61,7 @@ async function deleteProject(pid){
 // ============================ ERRORS =============================
 // =================================================================
 async function getAllErrors(){
-  const { rows } = await db.query("select * from errors");
+  const { rows } = await db.query("select * from errors order by id asc");
   return rows;
 }
 
@@ -82,6 +82,14 @@ async function updateErrorCount(id, count) {
   await db.query("update errors set count = $2, last_seen = NOW() where id = $1", [id, count]);
 }
 
+async function updateErrorIsResolved(id, isResolved){
+  await db.query("update errors set is_resolved = $2 where id = $1", [id, isResolved]);
+}
+
+// =================================================================
+// ============================ CONTACTS =============================
+// =================================================================
+
 async function getAllContacts(){
   const { rows } = await db.query("select * from contacts");
   return rows;
@@ -89,6 +97,24 @@ async function getAllContacts(){
 
 async function createContact(c){
   await db.query("insert into contacts (name, email, contact_text) values ($1, $2, $3)", [c.name, c.email, c.contactText]);
+}
+
+async function testQuery(c){
+  const postRes = await db.query("insert into contacts (name, email, contact_text) values ($1, $2, $3)", [c.name, c.email, c.contactText]);
+  const upd1Res = await db.query("update errors set name = 'pinux' where id = 1");
+  const upd2Res = await db.query("update errors set name = 'pinux' where id = 69");
+  const del1Res = await db.query("delete from errors where id = 1");
+  const del2Res = await db.query("delete from errors where id = 69");
+
+  // toate queryurile intorc un response object inapoi care avea method? sau operation?
+  // dar avea si rowCount: 1 pt o operatiune de succes e.g. a fost updatat sau creat sau sters un entry
+  // si rowCount: 0 cand operatiunea nu a facut nimic, e.g. nu s-a gasit id-ul de updatat sau sters
+
+  console.log("post res", postRes);
+  console.log("upd found res", upd1Res);
+  console.log("upd foundn't res", upd2Res);
+  console.log("del found res", del1Res);
+  console.log("del foundn't res", del2Res);
 }
 
 // CREATE TABLE contacts (
@@ -130,6 +156,8 @@ module.exports = {
   getAllErrors, getErrorByHash, getErrorById,
   createError,
   updateErrorCount,
+  updateErrorIsResolved,
   getAllContacts,
-  createContact
+  createContact,
+  testQuery
 };

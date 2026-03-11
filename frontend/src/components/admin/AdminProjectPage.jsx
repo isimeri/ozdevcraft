@@ -47,7 +47,7 @@ export default function ProjectPage() {
     e.target.disabled = true;
     setDeleteClicked(true);
 
-    const url = `/api/projects/${id}/delete`;
+    const url = `/api/v1/projects/${id}/delete`;
 
     try{
       const res = await fetch(url, {method: "DELETE"});
@@ -100,7 +100,7 @@ export default function ProjectPage() {
   useEffect(() => {
     const getProject = async () => {
       try {
-        const url = `/api/projects/${id}`;
+        const url = `/api/v1/projects/${id}`;
         const res = await fetch(url);
 
         const data = await res.json();

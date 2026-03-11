@@ -9,26 +9,59 @@ const passport = require("passport");
 const pool = require("./db/pool.js");
 const passportConfig = require("./passport-config.js");
 const cors = require("cors");
+const rateLimiter = require("express-rate-limit");
+const helmet = require("helmet");
+const hpp = require('hpp');
+const rfs = require("rotating-file-stream");
+const morgan = require("morgan");
 
-const {createError} = require('./db/queries.js');
+
 const projectsRouter = require("./routes/projectsRoute.js");
 const errorsRouter = require("./routes/errorsRoute.js");
 const contactsRouter = require("./routes/contactsRoute.js");
+const authRouter = require("./routes/authRoute.js");
 const { backendErrorPost } = require('./controllers/errorsController.js');
 const app = express();
 
+// app.set("trust proxy", 1); // de activat daca il hostez dupa un reverse proxy e.g. nginx, cludflare, render, railway, vercel
+// in caz contrar:
+// secure cookies fail
+// rate limiting breaks
+// wrong client IP logged
+
+// 1. helmet
+app.use(helmet());
+
+// 2. cors
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: process.env.FRONTEND_URL,
   credentials: true
 }));
 
+// 3. morgan + rfs
+const accessLogStream = rfs.createStream("access.log", {
+  interval: "1d",
+  path: "./logs"
+});
 
-app.use(express.urlencoded({extended: true}));
-app.use(express.json());
-// app.use(express.static(path.join(__dirname, "uploads")));
-app.use('/api/uploads', express.static('uploads'));
+app.use(morgan("combined", { stream: accessLogStream }));
 
+// 3. rate limiter
+const apiLimiter = rateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 200
+});
+app.use('/api', apiLimiter);
 
+// 4. body parsers
+app.use(express.urlencoded({extended: true, limit: "10kb"}));
+app.use(express.json({limit: "10kb"}));
+app.use('/api/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// 5. hpp
+app.use(hpp());
+
+// 6. sessions
 app.use(session({
   store: new sessionStore({
     pool : pool,
@@ -40,68 +73,32 @@ app.use(session({
   cookie: {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     maxAge: 24 * 60 * 60 * 1000
   }
 }));
 
+// 7. passport
 passportConfig(passport);
 app.use(passport.session());
 
+// 8. routes
+app.use('/api/v1/projects', projectsRouter);
+app.use('/api/v1/errors', errorsRouter);
+app.use('/api/v1/contacts', contactsRouter);
+app.use('/api/v1/auth', authRouter);
 
-app.use('/api/projects', projectsRouter);
-app.use('/api/errors', errorsRouter);
-app.use('/api/contacts', contactsRouter);
-
-app.get("/me", (req, res) => {
-  // console.log("din /me",req.user);
-  if (!req.isAuthenticated()) {
-    return res.status(401).json({ user: null });
-  }
-
+app.get('/api', (req, res) => {
   res.json({
-    user: {
-      id: req.user.id,
-      username: req.user.username
-    }
+    "versions": ["v1"]
   });
 });
 
-app.post("/admin/login", (req, res, next) => {
-  passport.authenticate("local", (err, user, info) => {
-    if (err) return next(err);
-
-    if (!user) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid credentials"
-      });
-    }
-
-    req.login(user, (err) => {
-      if (err) return next(err);
-
-      return res.json({
-        success: true,
-        user: {
-          id: user.id,
-          email: user.username
-        }
-      });
-    });
-  })(req, res, next);
-});
-
-app.post("/admin/logout", (req, res) => {
-  req.logout(() => {
-    res.json({ success: true });
-  });
-});
-
-
+// 9. error middleware
 app.use(backendErrorPost);
 
 
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 
 app.listen(PORT, (err) => {
   if(err){

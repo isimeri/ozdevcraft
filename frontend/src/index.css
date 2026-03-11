@@ -49,9 +49,9 @@
 
   /* green theme */
   --test: hsl(120, 25%, 5%);
-  --green0: hsl(120, 25%, 5%);
+  --green0: hsl(120, 25%, 4%);
   --green0alpha: hsl(120, 25%, 2%, 0.7);
-  --green1: hsl(120, 25%, 5%);
+  --green1: hsl(120, 25%, 8%);
   --green2: hsl(143, 41%, 20%);
   --green3: hsl(142, 41%, 35%);
   --green4: hsl(142, 41%, 48%);

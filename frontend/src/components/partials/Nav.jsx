@@ -6,6 +6,7 @@ function Nav() {
 
   return (
     <nav className={styles.nav}>
+      
       <div className={styles['nav-inner']}>
         <Link to="/" className={styles['nav-link']}>Home</Link>
         <Link to="/projects" className={styles['nav-link']}>Projects</Link>

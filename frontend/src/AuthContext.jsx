@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
   const refreshUser = async () => {
     setUserLoading(true);
     try {
-      const res = await fetch("http://localhost:8080/me", {
+      const res = await fetch("/api/v1/auth/me", {
         credentials: "include"
       });
       const data = await res.json();

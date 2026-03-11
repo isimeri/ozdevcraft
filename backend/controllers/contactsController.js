@@ -1,6 +1,17 @@
+const {rateLimit} = require("express-rate-limit");
 const { body, validationResult, matchedData } = require("express-validator");
 const {getAllContacts, createContact} = require("../db/queries");
 
+const contactLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000, // 10 minutes
+  max: 2, // 5 requests per window per IP
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many contact requests. Please try again later."
+  }
+});
 
 const validateContact = [
   body("name")
@@ -56,10 +67,10 @@ exports.contactsGet = async (req, res, next) => {
 }
 
 
-exports.contactsPost = [validateContact, async (req, res, next) => {
+exports.contactsPost = [contactLimiter, validateContact, async (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    console.log("uite aicea erori", errors.array());
+    // console.log("uite aicea erori", errors.array());
     return res.status(400).json({success: false, validationErrors: errors.array()});
   }
 
@@ -68,8 +79,9 @@ exports.contactsPost = [validateContact, async (req, res, next) => {
     const reqBody = { name, email, contactText: message }
 
     await createContact(reqBody);
+
     
-    console.log("uite aicea contactu", reqBody);
+    // console.log("uite aicea contactu", reqBody);
     res.json({success: true, message: "Sent successfully!" });
     // throw new Error("Something went wrong. Please try again later.");
   } catch (err) {

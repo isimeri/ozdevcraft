@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 24 24"
+   style="width: 1.5rem; height: 1.5rem;"
+   role="presentation"
+   version="1.1"
+   id="svg8814"
+   sodipodi:docname="oz-logo.svg"
+   inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview875"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:pageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     showgrid="false"
+     inkscape:zoom="15.791667"
+     inkscape:cx="-2.7546174"
+     inkscape:cy="10.100264"
+     inkscape:window-width="1400"
+     inkscape:window-height="969"
+     inkscape:window-x="228"
+     inkscape:window-y="88"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg8814" />
+  <defs
+     id="defs8818" />
+  <g
+     id="layer1"
+     style="display:inline;fill:#48ad6d;fill-opacity:1">
+    <path
+       id="path5087"
+       style="fill:#48ad6d;fill-opacity:1;stroke:none;stroke-width:0.935414;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 9,0 V 1.5 H 0 V 4.125 H 2 V 7 H 0 v 10 h 2 v 1 H 1 v 1 H 0 v 3.5 H 9 V 24 h 6 v -1.5 h 9 V 19.875 H 22 V 17 h 2 V 7 H 22 V 6 h 1 V 5.125 h 1 V 1.5 H 15 V 0 Z m 11,6 v 3 h 2 v 6 h -2 v 3 h -3 v 1.875 H 7 V 18 H 4 V 15 H 2 V 9 H 4 V 6 H 7 V 4.125 H 17 V 6 Z" />
+  </g>
+  <g
+     id="layer2"
+     style="display:inline" />
+</svg>

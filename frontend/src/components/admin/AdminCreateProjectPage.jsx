@@ -58,13 +58,13 @@ export default function AdminCreateProjectPage() {
         setProject(projectFromState);
         // console.log("project from state");
         // console.log(projectFromState);
-
+        setIsLoading(false);
 
       // if somehow the user ended up on the edit page without coming from a project page
       // gotta fetch the project again
       } else if(isEditMode){
         try{
-          const res = await fetch(`/api/projects/${id}`);
+          const res = await fetch(`/api/v1/projects/${id}`);
           const data = await res.json();
 
           if(!res.ok){
@@ -91,6 +91,9 @@ export default function AdminCreateProjectPage() {
         } finally {
           setIsLoading(false);
         }
+      } else {
+        // we are in create mode
+        setIsLoading(false);
       }
    }
 
@@ -118,12 +121,9 @@ export default function AdminCreateProjectPage() {
     }
   }, [successMessage]);
 
-
-  
   const handleSubmit = async (e) => {
-
     e.preventDefault();
-    const url = isEditMode ? `/api/projects/${id}/edit` : `/api/projects`;
+    const url = isEditMode ? `/api/v1/projects/${id}/edit` : `/api/v1/projects`;
     const method = isEditMode ? "PUT" : "POST";
 
     const formData = new FormData();
@@ -135,7 +135,6 @@ export default function AdminCreateProjectPage() {
     formData.append("image", selectedImage);
     formData.append("imageAlt", imageAlt);
     // console.log(formData);
-
 
     try {
       const res = await fetch(url, {
@@ -174,10 +173,6 @@ export default function AdminCreateProjectPage() {
     }
   }
 
-  // const arrToStr = (arr) => {
-  //   if (!Array.isArray(arr)) return "";
-  //   return arr.map(t => t.name).join(", ");
-  // }
 
   if(userLoading) return <p>Loading data...</p>
   

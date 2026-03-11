@@ -20,7 +20,7 @@ export default function PortfolioPage() {
   useEffect(() => {
     const getProjects = async () => {
       try {
-        let url = "/api/projects?"
+        let url = "/api/v1/projects?"
         if(tagFilter) url += `&tag=${tagFilter}`;
 
         const res = await fetch(url);
@@ -72,7 +72,7 @@ export default function PortfolioPage() {
         <h1 className={styles['page-title']}>My projects</h1>
         <p className={styles['page-description']}>Some of the things I've worked on</p>
         <div className={styles["projects-grid"]}>
-          {projectsLoading ? <p>Loading data...</p> : error ? <p className={styles.error}>Error: {error}</p> : projects.map(p => {
+          {projectsLoading ? <p>Loading data...</p> : error ? <p className={styles.error}>Error: {error}</p> : projects.length === 0 ? <p className={styles['coming-soon']}>Nothing here yet. Coming soon.</p> : projects.map(p => {
             const url = '/projects/' + p.id;
             return <div className={styles['project-card']} key={p.id}>
               <Link to={url} >

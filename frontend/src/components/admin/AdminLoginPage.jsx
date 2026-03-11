@@ -17,7 +17,7 @@ export default function AdminLoginPage() {
     const password = document.querySelector("#password-input").value;
 
     try {
-      const url = "http://localhost:8080/admin/login";
+      const url = "/api/v1/auth/login";
       const res = await fetch(url, {
         method: "POST",
         credentials: "include",
@@ -33,7 +33,7 @@ export default function AdminLoginPage() {
 
       if (data.success) {
         await refreshUser();
-        navigate("/admin/home"); // React redirect
+        navigate("/admin/home"); // redirect
       } else {
         setError(data.message);
       }

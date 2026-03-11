@@ -15,7 +15,7 @@ class ErrorBoundary extends React.Component {
 
   async componentDidCatch(error, errorInfo) {
     try {
-      const res = await fetch("/api/errors", {
+      const res = await fetch("/api/v1/errors", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

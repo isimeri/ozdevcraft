@@ -21,7 +21,7 @@ export default function HomePage() {
 
     async function fetchRecents(){
       try {
-        const url = '/api/projects/recent';
+        const url = '/api/v1/projects/recent';
         // const res = await fetch(url, {
         //   signal: controller.signal
         // });
@@ -32,7 +32,7 @@ export default function HomePage() {
         if(!res.ok){
           throw new AppError(data?.message || "Server error", "backend");
         }
-        console.log("fetched projects: ", data);
+        // console.log("fetched projects: ", data);
         setRecents(data);
 
       } catch (err) {
@@ -60,7 +60,7 @@ export default function HomePage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const url = `/api/contacts`;
+    const url = `/api/v1/contacts`;
     const clientName = document.querySelector("#name-input").value;
     const clientEmail = document.querySelector("#email-input").value;
     const clientMessage = document.querySelector("#message-input").value;
@@ -414,7 +414,7 @@ export default function HomePage() {
                 })
               }
             </div>
-            <form action="/email" method="post" className={styles['contact-form']} onSubmit={e => handleSubmit(e)}>
+            <form method="post" className={styles['contact-form']} onSubmit={e => handleSubmit(e)}>
               <div className={styles["form-inner"]}>
                 <div className={styles["vwrapper"]}>
                   <label htmlFor="name-input">Name

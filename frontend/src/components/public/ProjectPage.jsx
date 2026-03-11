@@ -17,7 +17,7 @@ export default function ProjectPage() {
   useEffect(() => {
     const getProject = async () => {
       try {
-        const url = `/api/projects/${id}`;
+        const url = `/api/v1/projects/${id}`;
         const res = await fetch(url);
 
         const data = await res.json();

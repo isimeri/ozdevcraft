@@ -36,6 +36,7 @@
 .section-title{
   font-family: var(--font1);
   font-size: 2rem;
+  min-width: fit-content;
 }
 .section-inner > .section-title{
   margin-bottom: 1rem;
@@ -188,6 +189,7 @@
 }
 .status-message, .error{
   padding: 0.5rem 1rem;
+  /* text-wrap: balance; */
 }
 .success{
   color: var(--green5);
