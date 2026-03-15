@@ -82,6 +82,9 @@ nav{
   gap: 1rem;
   margin-bottom: 0.5rem;
 }
+/* ===========================================================
+====================== PROJECT CARD =======================
+=========================================================== */
 
 .project-card{
   background-color: var(--color0alpha);
@@ -119,7 +122,6 @@ nav{
   
 .project-card-content{
   padding: 0.8rem 0;
-  color: #ddd;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
@@ -137,17 +139,24 @@ nav{
 .project-links{
   display: flex;
   justify-content: flex-end;
-  gap: 0.2rem;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .project-links a{
-  color: var(--color5);
+  color: var(--color4);
+  padding: 0.5rem;
+  border: 1px dotted var(--color4);
+  display: flex;
 }
 
 .project-links svg{
   width: 1.5rem;
   height: 1.5rem;
-  fill: var(--color5);
+  fill: var(--color4);
+}
+.project-links a:hover{
+  border-color: var(--secondary-color);
 }
 .project-links a:hover > svg{
   fill: var(--secondary-color);
@@ -164,7 +173,7 @@ nav{
 
 .project-card-tags{
   display: flex;
-  gap: 0.2rem;
+  gap: 0.3rem;
   margin-bottom: 0.5rem;
 }
 
@@ -172,7 +181,7 @@ nav{
   font-size: 0.9rem;
   background-color: var(--color4);
   color: var(--color0);
-  padding: 0 0.4rem;
+  padding: 0 0.5rem;
   border-radius: 369px;
 }
 .project-tag:hover{

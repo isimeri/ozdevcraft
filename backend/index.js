@@ -1,6 +1,4 @@
-if(process.env.NODE_ENV !== 'production'){
-  require('dotenv').config();
-}
+require('dotenv').config();
 const express = require('express');
 const path = require ("node:path");
 const session = require("express-session");
@@ -23,7 +21,7 @@ const authRouter = require("./routes/authRoute.js");
 const { backendErrorPost } = require('./controllers/errorsController.js');
 const app = express();
 
-// app.set("trust proxy", 1); // de activat daca il hostez dupa un reverse proxy e.g. nginx, cludflare, render, railway, vercel
+app.set("trust proxy", 1); // de activat daca il hostez dupa un reverse proxy e.g. nginx, cludflare, render, railway, vercel
 // in caz contrar:
 // secure cookies fail
 // rate limiting breaks
@@ -80,6 +78,7 @@ app.use(session({
 
 // 7. passport
 passportConfig(passport);
+app.use(passport.initialize());
 app.use(passport.session());
 
 // 8. routes
@@ -100,7 +99,7 @@ app.use(backendErrorPost);
 
 const PORT = process.env.PORT || 8080;
 
-app.listen(PORT, (err) => {
+app.listen(PORT, "localhost", (err) => {
   if(err){
     throw err;
   }

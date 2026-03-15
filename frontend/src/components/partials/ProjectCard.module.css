@@ -2,8 +2,8 @@
   /* overflow: hidden; */
   background-color: var(--color0alpha);
   height: 100%;
-  display: flex;
-  flex-direction: column;
+  /* display: flex;
+  flex-direction: column; */
   padding: 1rem;
   border: 1px solid var(--color2);
   /* max-width: 380px; */
@@ -22,9 +22,9 @@
 }
 
 .project-card-image{
-  background-size: cover;
-  background-position: center;
-  min-height: 180px;
+  display: block;
+  max-width: 100%;
+  height: auto;
   filter: grayscale();
 }
 
@@ -38,7 +38,6 @@
   
 .project-card-content{
   padding: 0.8rem 0;
-  color: #ddd;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
@@ -56,17 +55,24 @@
 .project-links{
   display: flex;
   justify-content: flex-end;
-  gap: 0.2rem;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .project-links a{
-  color: var(--color5);
+  color: var(--color4);
+  padding: 0.5rem;
+  border: 1px dotted var(--color4);
+  display: flex;
 }
 
 .project-links svg{
   width: 1.5rem;
   height: 1.5rem;
-  fill: var(--color5);
+  fill: var(--color4);
+}
+.project-links a:hover{
+  border-color: var(--secondary-color);
 }
 .project-links a:hover > svg{
   fill: var(--secondary-color);
@@ -83,7 +89,7 @@
 
 .project-card-tags{
   display: flex;
-  gap: 0.2rem;
+  gap: 0.3rem;
   margin-bottom: 0.5rem;
 }
 
@@ -91,7 +97,7 @@
   font-size: 0.9rem;
   background-color: var(--color4);
   color: var(--color0);
-  padding: 0 0.4rem;
+  padding: 0 0.5rem;
   border-radius: 369px;
 }
 .project-tag:hover{
