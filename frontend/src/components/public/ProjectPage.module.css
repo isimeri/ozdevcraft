@@ -9,14 +9,22 @@
   min-height: 100vh;
   position: relative;
 }
+
 .section-background{
   position: absolute;
   inset: 0;
   z-index: -2;
-  opacity: 0.1;
-  mix-blend-mode: screen;
-  background-image: url('../../assets/hacker-text.jpg');
-  filter: hue-rotate(var(--hero-hue-rotate)) blur(2px) brightness(0.8);
+  opacity: 1;
+  mix-blend-mode: color-dodge;
+  background-image: url('../../assets/hacker-text-blur-grayscale.jpg');
+  filter: none;
+}
+
+@media screen and (min-width: 1000px){
+  .section-background{
+    background-image: url('../../assets/hacker-text-grayscale.jpg');
+    filter: blur(2.5px);
+  }
 }
 
 .page-inner{

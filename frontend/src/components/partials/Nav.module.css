@@ -2,7 +2,18 @@ nav{
   background-color: hsl(0, 0%, 0%, 0.4);
   /* background-color: var(--color0alpha); */
   color: var(--color3);
-  backdrop-filter: blur(4px);
+  /* backdrop-filter: ;
+  position: sticky;
+  top: 0;
+  z-index: 10; */
+}
+@media screen and (min-width: 900px) {
+  nav{
+    backdrop-filter: blur(4px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
 }
 
 
